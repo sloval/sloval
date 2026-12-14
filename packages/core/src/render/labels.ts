@@ -2,7 +2,7 @@ import type { Language } from './format.ts';
 
 // The words on a rendered invoice, in Slovene and English. They are short labels for a reader, not the
 // formal names of the business terms (terms-sl.ts); the comments name the terms. The Slovene text is
-// reviewed by the user.
+// reviewed by the maintainer.
 
 type Text = Readonly<Record<Language, string>>;
 

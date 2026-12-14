@@ -2,27 +2,28 @@
 
 **SLOV**enian **A**gent **L**ayer. Tools that let any AI agent create, check and convert Slovenian business documents: e-SLOG 2.0 and Peppol UBL e-invoices, UPN QR payment slips, and company and VAT lookups. Sending invoices, through a registered partner, comes in a later phase. It will ship as an open-source TypeScript library with an MCP server and a REST API.
 
-From 1 January 2028, structured e-invoices are the only legal way for businesses in Slovenia to invoice each other within the country ([ZIERDED](https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3032), Art. 7).
+From 1 January 2028, structured e-invoices are the only legal way for businesses in Slovenia to invoice each other within the country ([ZIERDED](https://pisrs.si/pregledPredpisa?id=ZAKO9033), Art. 7).
 
 ## Status
 
-Phase 1, task 10 of 10: the MCP server. Nothing is published yet. The terms of the official specs it builds on are settled ([docs/SOURCES.md](docs/SOURCES.md)).
+Phase 1, task 10 of 10: the MCP server. Nothing is on npm yet, so it runs from this repository. The terms of the official specs it builds on are settled ([docs/SOURCES.md](docs/SOURCES.md)).
 
 What works today, offline unless noted:
 
-- **Invoices:** one model of the EN 16931 business terms. e-SLOG 2.0 and Peppol BIS Billing 3.0 UBL are read, written and converted either way. Validation covers the XSDs, the EN 16931 business rules and Slovenian checks, and explains each finding in English and Slovene. Peppol's own rules run in the KoSIT validator, on the hosted side.
+- **Invoices:** one model of the EN 16931 business terms. e-SLOG 2.0 and Peppol BIS Billing 3.0 UBL are read, written and converted either way. Validation covers the XSDs, the EN 16931 business rules and Slovenian checks, and explains each finding in English and Slovene. Peppol's own rules need the KoSIT validator, a Java service you run beside sloval.
 - **Payments:** UPN QR codes are created, and read from their text or from a PNG or JPEG image of them. SI and RF payment references are created and checked, and so are IBANs.
 - **Rendering:** an invoice as an HTML page or an A4 PDF, with its UPN QR code.
-- **Lookups:** Slovenian working days and deadlines. Company lookups from the FURS and AJPES open data, and the EU's VIES VAT check, run on the hosted side.
+- **Lookups:** Slovenian working days and deadlines. Company lookups from the FURS and AJPES open data, which you import first, and the EU's VIES VAT check, which needs the network.
 
 ## Packages
 
 | Folder | What it holds |
 |---|---|
 | `packages/core` | The invoice model, e-SLOG and UBL, UPN QR codes and payment references, rendering. Pure: no network, no files, no clock. |
+| `packages/en16931-data` | The EN 16931 rule texts and code lists from CEN's Schematron, under the EUPL 1.2. Data only. |
 | `packages/validate` | Checks against the XSDs, the EN 16931 rules and the Slovenian rules, and the client for the KoSIT validator. |
 | `packages/lookup` | Working days, company lookups and the VIES check. |
-| `packages/mcp` | The MCP server, over stdio for local clients and over Streamable HTTP, the start of the hosted side. |
+| `packages/mcp` | The MCP server, over stdio for local clients and over Streamable HTTP, the start of a hosted service that doesn't run yet. |
 | `services/kosit` | The KoSIT validator with Peppol's rules, as a Docker service. |
 
 ## The MCP server
@@ -60,4 +61,4 @@ Run `pnpm install`, then `pnpm lint`, `pnpm typecheck`, `pnpm build` and `pnpm t
 
 ## Licence
 
-sloval is licensed under the [Apache License, Version 2.0](LICENSE), except [`packages/en16931-data`](packages/en16931-data), which holds the EN 16931 business rules extracted from CEN's Schematron and is under the [EUPL 1.2](packages/en16931-data/LICENSE), as the Schematron is. Material from other sources keeps its own terms. [NOTICE](NOTICE) names the sources of the e-SLOG material (GZS), the payment standards (ZBS) and the EN 16931 rules, each package's NOTICE the material it carries, and [docs/SOURCES.md](docs/SOURCES.md) lists every source with its licence.
+sloval is licensed under the [Apache License, Version 2.0](LICENSE), except [`packages/en16931-data`](packages/en16931-data), which holds the EN 16931 business rules extracted from CEN's Schematron and is under the [EUPL 1.2](packages/en16931-data/LICENSE), as the Schematron is. Material from other sources keeps its own terms. [NOTICE](NOTICE) names the sources of the material in this repository, each package's NOTICE those of the material it carries, and [docs/SOURCES.md](docs/SOURCES.md) lists every source with its licence.

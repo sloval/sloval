@@ -7,8 +7,8 @@ The technical part of the brief of 13 Oct 2026, from which Phase 1 started. Late
 The plan is an open-source TypeScript engine plus an MCP server that let any AI agent create, check and send Slovenian e-invoices, UPN QR slips and company lookups. It should be live before the e-invoicing mandate starts on 1 January 2028. The first milestone is a free MCP toolkit that works offline, due by March 2027.
 
 - **What:** one invoice model that reads and writes e-SLOG 2.0 and Peppol UBL. Around it: validation, UPN QR, company and VAT lookups, and Slovenian working days. All of it is exposed as MCP tools and a REST API.
-- **Why now:** [ZIERDED](https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3032) makes structured e-invoices the only legal way to invoice between Slovenian businesses from 1 January 2028. Fines run €1,000–3,000 for a company and €500–1,500 for an s.p. (sole trader).
-- **The gap:** no MCP server exists for e-SLOG, UPN QR, AJPES or FURS. The pan-EU e-invoicing APIs don't list e-SLOG.
+- **Why now:** [ZIERDED](https://pisrs.si/pregledPredpisa?id=ZAKO9033) makes structured e-invoices the only legal way to invoice between Slovenian businesses from 1 January 2028. Fines run €1,000–3,000 for a company and €500–1,500 for an s.p. (sole trader).
+- **The gap (13 Oct 2026):** no MCP server exists for e-SLOG, UPN QR, AJPES or FURS. The pan-EU e-invoicing APIs don't list e-SLOG.
 - **What we won't do:** become a registered sending provider ("ponudnik e-poti") ourselves. The draft rulebook asks for ISO 27001 or an APRIS audit and up to 9 months of testing with UJP. We send through a registered partner instead.
 
 ## Thesis and why now
@@ -17,18 +17,18 @@ Code is becoming cheap and generic, but connecting software to local reality is 
 
 **The middle layer that survives.** The big labs will own "describe it and I'll build it." They will not build e-SLOG invoices, UPN QR payment slips, AJPES lookups or FURS integrations for a market of about 229,000 enterprises ([SURS](https://www.stat.si/StatWeb/File/DocSysFile/11019/ang-mala-srednja-podjetja.pdf)). Every agent that builds a Slovenian shop, CRM or order system hits these walls, and that is where this project sits.
 
-**Why now: the 2028 deadline.** From 1 January 2028, every company and sole trader established in Slovenia must issue and receive domestic B2B invoices as structured e-invoices ([BDO](https://www.global-acc.bdo.global/en-gb/insights/tax/indirect-tax/slovenia-e-invoicing-to-be-mandatory-for-b2b-transactions-starting-in-2028)). A PDF no longer counts and email exchange ends. That is about 14 months away, and every business's invoicing has to change.
+**Why now: the 2028 deadline.** From 1 January 2028, every company and sole trader established in Slovenia must issue and receive domestic B2B invoices as structured e-invoices ([BDO](https://www.global-acc.bdo.global/en-gb/insights/tax/indirect-tax/slovenia-e-invoicing-to-be-mandatory-for-b2b-transactions-starting-in-2028)). A PDF no longer counts and email exchange ends. That was about 14 months away when this brief was written, and every business's invoicing has to change.
 
 **Why an agent layer, not another invoicing app.** Invoicing apps already exist and will add e-invoicing. What is missing is a clean, documented layer that a developer, an accountant's AI assistant or a vibe-coded app can call to produce valid Slovenian documents.
 
 ## Regulatory ground truth
 
-From 1 January 2028, e-invoices are the only legal way to invoice between Slovenian businesses ([ZIERDED, Uradni list RS 85/2025](https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3032)). Use the Act itself as the reference: many international vendor pages still describe the 2025 draft, with a 2027 start and reporting to FURS.
+From 1 January 2028, e-invoices are the only legal way to invoice between Slovenian businesses ([ZIERDED, Uradni list RS 85/2025](https://pisrs.si/pregledPredpisa?id=ZAKO9033)). Use the Act itself as the reference: many international vendor pages still describe the 2025 draft, with a 2027 start and reporting to FURS.
 
 | Topic | Rule | Source |
 | --- | --- | --- |
-| The Act | Zakon o izmenjavi elektronskih računov in drugih elektronskih dokumentov (ZIERDED). Published 6 Nov 2025, in force 6 Dec 2025. | [Uradni list](https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3032) |
-| Who and when | From 1 Jan 2028: every entity in the Business Register (companies, s.p.) plus other self-employed people, for domestic B2B invoices (Art. 7). | [Uradni list](https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3032) |
+| The Act | Zakon o izmenjavi elektronskih računov in drugih elektronskih dokumentov (ZIERDED). Published 6 Nov 2025, in force 6 Dec 2025. | [PISRS](https://pisrs.si/pregledPredpisa?id=ZAKO9033) |
+| Who and when | From 1 Jan 2028: every entity in the Business Register (companies, s.p.) plus other self-employed people, for domestic B2B invoices (Art. 7). | [PISRS](https://pisrs.si/pregledPredpisa?id=ZAKO9033) |
 | Consumers and foreign firms | B2C e-invoices need the consumer's prior consent, and paper stays available on request (Art. 8). Exchange with foreign firms isn't mandatory. | [gov.si](https://www.gov.si/novice/2025-10-23-drzavni-zbor-sprejel-zakon-o-izmenjavi-elektronskih-racunov-in-drugih-elektronskih-dokumentov/) |
 | What counts | A structured document that allows automatic processing, including credit and debit notes and advance invoices. A PDF or JPG is not an e-invoice. | [gov.si](https://www.gov.si/novice/2025-10-24-financni-petek-e-racun/) |
 | Formats | e-SLOG, an EU-listed syntax that complies with the European standard (EN 16931, i.e. UBL or CII), or another format both parties agree on. If the parties' formats differ, the sender's provider must convert (Art. 5). | [Art. 5](https://www.racunovodstvo.net/zakonodaja/zakon-o-izmenjavi-elektronskih-racunov-in-drugih-elektronskih-dokumentov-zierded/5-clen) |
@@ -37,8 +37,8 @@ From 1 January 2028, e-invoices are the only legal way to invoice between Sloven
 | Becoming a provider (draft) | ISO/IEC 27001 or an APRIS audit opinion, connections to other providers, up to 9 months of testing with UJP, validation with the forum's free validator, and a delivery or rejection receipt within 24 hours. | [Draft rulebook](https://e-uprava.gov.si/si/drzava-in-druzba/e-demokracija/predlogi-predpisov/predlog-predpisa.html?id=19202&lang=si) |
 | Free state app | FURS's miniBlagajna, for low volumes, with UJP acting as the provider. Under the draft rulebook, FURS must publish its usage rules by 1 Sep 2027. | [FURS 2026 plan](https://www.gov.si/assets/organi-v-sestavi/FURS/Strateski-dokumenti/2026/Program-dela-Financne-uprave-RS-za-leto-2026.pdf) |
 | Reporting | None to FURS. The draft's reporting rule was dropped. | [gov.si](https://www.gov.si/novice/2025-10-23-drzavni-zbor-sprejel-zakon-o-izmenjavi-elektronskih-racunov-in-drugih-elektronskih-dokumentov/) |
-| Fines (Art. 24) | €1,000–3,000 for a legal entity, €500–1,500 for an s.p., €100–500 for the responsible person. | [Uradni list](https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3032) |
-| Supervision | UJP oversees providers, FURS the mandate itself, and the Market Inspectorate the consumer rules (Art. 23). | [Uradni list](https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3032) |
+| Fines (Art. 24) | €1,000–3,000 for a legal entity, €500–1,500 for an s.p., €100–500 for the responsible person. | [PISRS](https://pisrs.si/pregledPredpisa?id=ZAKO9033) |
+| Supervision | UJP oversees providers, FURS the mandate itself, and the Market Inspectorate the consumer rules (Art. 23). | [PISRS](https://pisrs.si/pregledPredpisa?id=ZAKO9033) |
 
 **e-SLOG 2.0.** GZS maintains it at [epos.si](https://www.epos.si/eslog). The current version is 2.0 (2018, documentation dated August 2020) and is described as compliant with EN 16931. Free ZIP packages hold schemas, instructions and examples for invoices, orders, order responses and despatch advice. The [legal notice](https://www.epos.si/pravno-obvestilo) limits site content to non-commercial use without consent. When asked, epos.si allowed use in developing a paid API and publication with the source named, the schemas unchanged (18 Nov 2026, docs/SOURCES.md). It plans no new version of the e-SLOG 2.0 invoice before 1 Jan 2028 and expects one in 2028 or 2029.
 
@@ -199,7 +199,7 @@ Risks are listed most serious first.
 | Wrong VAT on a generated invoice | Validation before every send, clear terms that we don't give tax advice, and a dry run by default |
 | Prompt injection via invoice text | Return invoice text as data, never as instructions |
 | Agents lag on the new MCP spec | Serve both spec revisions |
-| EN 16931-1:2026 was published in March 2026, and the model follows the 2017 version | Check what changed before writing the T6 rules |
+| EN 16931-1:2026 was published in March 2026, and the model follows the 2017 version | The T6 rules follow CEN's Schematron for the 2017 version, as Peppol's do. What the 2026 version changes is still to be checked |
 | GZS won't allow commercial use of the e-SLOG schemas | Cleared: epos.si allowed it on 18 Nov 2026 (docs/SOURCES.md). The fallback was UBL-first, with e-SLOG built from the public documentation |
 
 **Open questions:**
@@ -210,11 +210,11 @@ Risks are listed most serious first.
 - [x] What are the reuse terms for the FURS taxpayer lists? CC BY 4.0, attribution the only condition, as the national open data portal (OPSI) records them (answered 2026-10-18, docs/sources/lookup/).
 - [x] Does the PRS open data include sole traders, given that AJPES charges for commercial reuse of register data? Yes, 125,144 of them, and OPSI records the open data as CC BY 4.0 too (answered 2026-10-18). Including them brings GDPR duties; see the risks above.
 - [ ] Does sending e-invoices count as a "financial transaction" under Anthropic's directory policy? Ask mcp-review@anthropic.com.
-- [x] What's the product name and domain? `sloval`, with sloval.si (decided 2026-10-21). On 21 Oct 2026, whois had no entry for sloval.si, `npm view` found no packages named sloval, @sloval/core or @sloval/mcp, and github.com/sloval didn't exist. On 22 Oct 2026 the user registered the npm org `sloval` (the @sloval scope), the GitHub org `sloval` and sloval.si. On the MCP Registry, the GitHub org gives the namespace `io.github.sloval/…`, and the domain gives `si.sloval/…` once a DNS record or a file on the website proves it.
+- [x] What's the product name and domain? `sloval`, with sloval.si (decided 2026-10-21). On 21 Oct 2026, whois had no entry for sloval.si, `npm view` found no packages named sloval, @sloval/core or @sloval/mcp, and github.com/sloval didn't exist. The npm org `sloval` (the @sloval scope), the GitHub org `sloval` and sloval.si were registered on 22 Oct 2026. On the MCP Registry, the GitHub org gives the namespace `io.github.sloval/…`, and the domain gives `si.sloval/…` once a DNS record or a file on the website proves it.
 
 ## Claude Code kickoff
 
-Save this brief in a new repo as `docs/BRIEF.md`, add the CLAUDE.md below, and download the official specs into `docs/sources/`. Then give Claude Code the tasks one at a time, in order. `sloval` is a placeholder name until the naming question is settled.
+Save this brief in a new repo as `docs/BRIEF.md`, add the CLAUDE.md below, and download the official specs into `docs/sources/`. Then give Claude Code the tasks one at a time, in order. This is how Phase 1 was started; the ticks show the tasks done since, and `CLAUDE.md` says more about the checks.
 
 **Repo layout:**
 
@@ -260,15 +260,15 @@ Agent-first toolkit for Slovenian business documents: e-SLOG 2.0 and Peppol UBL 
 
 **Phase 1 tasks, in order:**
 
-- [ ] **T1 Scaffold.** Set up the pnpm monorepo, strict TypeScript, vitest, eslint and CI. *Done when* `pnpm test` runs green in CI.
-- [ ] **T2 Invoice model.** Write the zod schema for the EN 16931 core fields plus the Slovenian fields. *Done when* JSON Schema is generated and the five sample invoices in fixtures/ parse.
-- [ ] **T3 e-SLOG 2.0 writer.** *Done when* every official example survives a round trip (XML to model to XML) and the output passes the e-SLOG XSD.
-- [ ] **T4 e-SLOG 2.0 reader.** *Done when* the official examples parse with no field lost, and `invoice_parse` returns a readable summary.
-- [ ] **T5 UBL writer and reader** (Peppol BIS 3.0). *Done when* the output passes KoSIT with the Peppol rules.
-- [ ] **T6 Validation.** Schema checks, code lists and business rules, the KoSIT sidecar, and error messages in Slovene and English. *Done when* every error in a set of deliberately broken fixtures gets an explained fix, the seven official VAT-code example invoices validate without errors (except BR-O-08 on the example with the 8% flat-rate compensation, which leaves the charge out of the taxable amount; it is reported and explained), and the e-SLOG we generate for every fixture passes the ZZI bizBox validator (a manual check, since it needs an account). The exception is a fixture whose seller gives a VAT identifier (BT-31) but no tax registration identifier (BT-32). EN 16931 accepts that, but bizBox requires both for standard-rated VAT. Validation warns about it (SI-BIZBOX-01), and fixtures/README.md records the results. The XSD alone checks only structure, not codes or rules.
-- [ ] **T7 UPN QR and references.** Write and read UPN QR codes; create and check SI and RF references; check IBANs. *Done when* three Slovenian bank apps scan a generated code and prefill every field correctly (manual test), every generated code reads back to the same fields, and the worked examples in the ZBS reference rules check correctly.
-- [ ] **T8 Lookups.** Nightly import of the FURS lists and PRS open data; `company_lookup`, `vat_number_check`, `working_days`. *Done when* a lookup by tax number, registration number and partial name each return the right company.
-- [ ] **T9 Renderer.** PDF and HTML output with the UPN QR on it. *Done when* the official examples render legibly on A4.
+- [x] **T1 Scaffold.** Set up the pnpm monorepo, strict TypeScript, vitest, eslint and CI. *Done when* `pnpm test` runs green in CI.
+- [x] **T2 Invoice model.** Write the zod schema for the EN 16931 core fields plus the Slovenian fields. *Done when* JSON Schema is generated and the five sample invoices in fixtures/ parse.
+- [x] **T3 e-SLOG 2.0 writer.** *Done when* every official example survives a round trip (XML to model to XML) and the output passes the e-SLOG XSD.
+- [x] **T4 e-SLOG 2.0 reader.** *Done when* the official examples parse with no field lost, and `invoice_parse` returns a readable summary.
+- [x] **T5 UBL writer and reader** (Peppol BIS 3.0). *Done when* the output passes KoSIT with the Peppol rules.
+- [x] **T6 Validation.** Schema checks, code lists and business rules, the KoSIT sidecar, and error messages in Slovene and English. *Done when* every error in a set of deliberately broken fixtures gets an explained fix, the seven official VAT-code example invoices validate without errors (except BR-O-08 on the example with the 8% flat-rate compensation, which leaves the charge out of the taxable amount; it is reported and explained), and the e-SLOG we generate for every fixture passes the ZZI bizBox validator (a manual check, since it needs an account). The exception is a fixture whose seller gives a VAT identifier (BT-31) but no tax registration identifier (BT-32). EN 16931 accepts that, but bizBox requires both for standard-rated VAT. Validation warns about it (SI-BIZBOX-01), and fixtures/README.md records the results. The XSD alone checks only structure, not codes or rules.
+- [x] **T7 UPN QR and references.** Write and read UPN QR codes; create and check SI and RF references; check IBANs. *Done when* three Slovenian bank apps scan a generated code and prefill every field correctly (manual test), every generated code reads back to the same fields, and the worked examples in the ZBS reference rules check correctly.
+- [x] **T8 Lookups.** Nightly import of the FURS lists and PRS open data; `company_lookup`, `vat_number_check`, `working_days`. *Done when* a lookup by tax number, registration number and partial name each return the right company.
+- [x] **T9 Renderer.** PDF and HTML output with the UPN QR on it. *Done when* the official examples render legibly on A4.
 - [ ] **T10 MCP server.** stdio and Streamable HTTP, on spec 2026-07-28 with a fallback to the previous revision, exposing T3–T9. *Done when* it works in Claude Desktop and Cursor and is published to npm and the MCP Registry.
 
 **First prompt for Claude Code:**
@@ -283,7 +283,7 @@ These are the pages opened during research on 13 Oct 2026.
 
 **Law and regulation**
 
-- [ZIERDED, Uradni list RS 85/2025](https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-3032)
+- [ZIERDED, Uradni list RS 85/2025](https://pisrs.si/pregledPredpisa?id=ZAKO9033)
 - [Art. 5](https://www.racunovodstvo.net/zakonodaja/zakon-o-izmenjavi-elektronskih-racunov-in-drugih-elektronskih-dokumentov-zierded/5-clen), [Art. 9](https://www.racunovodstvo.net/zakonodaja/zakon-o-izmenjavi-elektronskih-racunov-in-drugih-elektronskih-dokumentov-zierded/9-clen), [Art. 12](https://www.racunovodstvo.net/zakonodaja/zakon-o-izmenjavi-elektronskih-racunov-in-drugih-elektronskih-dokumentov-zierded/12-clen), [Art. 13](https://www.racunovodstvo.net/zakonodaja/zakon-o-izmenjavi-elektronskih-racunov-in-drugih-elektronskih-dokumentov-zierded/13-clen) (racunovodstvo.net)
 - [Draft implementing rulebook, e-uprava](https://e-uprava.gov.si/si/drzava-in-druzba/e-demokracija/predlogi-predpisov/predlog-predpisa.html?id=19202&lang=si)
 - [gov.si: Act adopted, 23 Oct 2025](https://www.gov.si/novice/2025-10-23-drzavni-zbor-sprejel-zakon-o-izmenjavi-elektronskih-racunov-in-drugih-elektronskih-dokumentov/)
