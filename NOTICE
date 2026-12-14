@@ -6,8 +6,8 @@ packages/en16931-data, which is under the EUPL 1.2 (below).
 
 Material from other sources keeps its own terms; the licence of sloval's own code doesn't apply to
 it. docs/SOURCES.md lists each source in docs/sources/ with where it came from and its licence, and
-fixtures/README.md says where each fixture comes from. This notice names the source of the e-SLOG
-material, of the payment standards, of the EN 16931 rules and of the XAdES schemas.
+fixtures/README.md says where each fixture comes from. This notice names the sources of the
+material in this repository whose terms ask for it.
 
 e-SLOG 2.0
 
@@ -53,6 +53,15 @@ are extracted into packages/en16931-data, which is under the EUPL 1.2 with the l
 (LICENSE) and its own NOTICE. The recordings of KoSIT's daemon (fixtures/kosit-daemon/) and some test
 files quote the rules' texts as KoSIT reports them.
 
+UBL 2.1 schemas
+
+  Source: OASIS Universal Business Language (UBL) 2.1 OS, 4 November 2013,
+  http://docs.oasis-open.org/ubl/os-UBL-2.1/
+  Copyright (c) OASIS Open 2013. All Rights Reserved.
+
+docs/sources/ubl-2.1/ holds the release's runtime schemas for invoices and credit notes, unchanged, each
+with the notice it has. packages/validate carries them too, and its NOTICE says more.
+
 XAdES schemas
 
   Source: XAdES schemas of ETSI EN 319 132-1 V1.3.1, https://forge.etsi.org/rep/esi/x19_13201_xades
@@ -61,3 +70,46 @@ XAdES schemas
 docs/sources/etsi-xades/ holds them unchanged with their licence. packages/validate carries them in
 place of the UBL release's copies of ETSI TS 101 903's XAdES schemas, with only their imports'
 locations changed, and its NOTICE reproduces the licence.
+
+KoSIT's validation reports
+
+  Source: KoSIT's validator configuration for Peppol BIS Billing, release-3.0.21,
+  https://github.com/itplr-kosit/validator-configuration-bis
+  Licence: Apache License, Version 2.0 (LICENSE)
+
+fixtures/kosit-daemon/ holds reports of KoSIT's validator, made with that configuration's stylesheets,
+whose styles and German text are in them. They are changed only in that the texts of Peppol's and the
+national rules are left out. The configuration's own notice:
+
+  KoSIT XML-Validator Configuration for XRechnung
+  Copyright 2020 Koordinierungsstelle für IT-Standards
+
+  This product includes software developed by
+  Coordination Office for IT-Standards (http://www.xoev.de/).
+
+Open data and documents under CC BY 4.0
+
+  Licence: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+
+- fixtures/lookup/ and fixtures/vies/ hold a few entries on legal entities from the taxpayer lists of
+  Finančna uprava Republike Slovenije (FURS) and the business register (Poslovni register Slovenije) of
+  AJPES, as of 18 October 2026, among made-up ones. fixtures/README.md says which are which.
+- docs/sources/lookup/ holds FURS's description of its lists and the European Commission's description of
+  the VIES interfaces (© European Union), unchanged. The open data portal's (podatki.gov.si) records of
+  the lists and the register, beside them, state the licence of both.
+
+Holidays page
+
+  Source: GOV.SI, Ministry of the Economy, Labour and Sport,
+  https://www.gov.si/en/topics/national-holidays/
+
+docs/sources/working-days/gov-si-national-holidays-en.html is a copy saved on 18 October 2026, reused as
+the access to public information act (ZDIJZ, Art. 34.a) allows. packages/lookup takes the English names of
+the work-free days from it, and its NOTICE says so.
+
+Noto Sans
+
+  Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+  Licence: SIL Open Font License, Version 1.1 (packages/core/fonts/OFL.txt)
+
+packages/core carries the Noto Sans fonts that the PDF renderer embeds, and its NOTICE says more.
