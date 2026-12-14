@@ -26,7 +26,7 @@ describe('validateXml', () => {
     expect(Object.keys(RULE_EXPLANATIONS).filter((id) => !rules.includes(id))).toEqual([]);
   });
 
-  // The done condition of T6: every error in a set of deliberately broken invoices gets an explained fix.
+  // Every error in a set of deliberately broken invoices gets an explained fix.
   const broken = [...corpus().filter((document) => !document.name.startsWith('peppol-') && !document.name.endsWith('-clean')), ...eslogCorpus()];
   it.each(broken.map((document) => [document.name, document.xml]))('explains every error and warning in %s', (_name, xml) => {
     const report = validateXml(xml);
@@ -49,7 +49,7 @@ describe('validateXml', () => {
     expect(silent).toEqual([]);
   });
 
-  // The done condition of T6: the official VAT-code examples validate without errors, apart from
+  // The official VAT-code examples validate without errors, apart from
   // BR-O-08 on the flat-rate compensation example, which leaves the charge out of the taxable amount.
   it.each(vatExampleNames)('validates the official example %s', (name) => {
     const report = validateXml(read(vatExamples + name));

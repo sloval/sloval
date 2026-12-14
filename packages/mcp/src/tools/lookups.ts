@@ -6,7 +6,7 @@ import { failure, guarded, output } from '../result.ts';
 import { Company, CompanyDataSource } from '../schemas.ts';
 import { READ_ONLY, READ_ONLY_OPEN_WORLD } from './annotations.ts';
 
-// Company lookups and the VIES check (T8). They run on the hosted side only: the company data is a
+// Company lookups and the VIES check. They run on the hosted side only: the company data is a
 // large file built nightly, and the brief has only the hosted side talk to VIES. A result can be a
 // natural person's name and address, so nothing here logs one.
 

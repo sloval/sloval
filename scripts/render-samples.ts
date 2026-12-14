@@ -1,5 +1,5 @@
-// Writes the HTML page and PDF of every official example to .cache/render/, to look at: the manual
-// check of T9 that they read well on A4. Each is in Slovene; the Peppol allowance example also in
+// Writes the HTML page and PDF of every model fixture and official VAT-code example to .cache/render/,
+// to look at: the manual check that they read well on A4. Each is in Slovene; ubl-allowances also in
 // English, and the Slovenian standard-rate example also with the account of the UPN QR standard's
 // Annex H, so it has a UPN QR code. Usage:
 //

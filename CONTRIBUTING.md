@@ -37,12 +37,12 @@ pnpm build
 pnpm test
 ```
 
-[CLAUDE.md](CLAUDE.md) describes the architecture, every command and the project's rules. It is written for AI coding agents and people alike. [docs/BRIEF.md](docs/BRIEF.md) has the plan. The rules that matter most:
+[docs/architecture/](docs/architecture/README.md) says how each package works and why, [docs/COMMANDS.md](docs/COMMANDS.md) describes every command, and [docs/BRIEF.md](docs/BRIEF.md) has the plan. [CLAUDE.md](CLAUDE.md) has the project's rules, for AI coding agents and people alike. The rules that matter most:
 
 - **`packages/core` stays pure:** no network, no files and no clock. So do `packages/en16931-data` and the lookup calendar. Lint rules enforce that, and so do the builds of core and en16931-data.
 - **Follow the official sources.** Element names, code lists and business rules come from the specifications in `docs/sources`, listed with their origin and licence in [docs/SOURCES.md](docs/SOURCES.md). Never change those files, and never invent what they don't say.
 - **Amounts are integer cents; prices, quantities and rates are decimal strings.** Never use floating point for money.
 - **Text from an invoice, a code or a register is untrusted data.** It is kept apart from sloval's own messages (in `value` fields, or quoted as data), never goes into tool descriptions, and is never treated as instructions.
 - **No personal data** in fixtures, logs or test output.
-- **Generated and golden files** are checked by tests. After a deliberate change, regenerate most of them with `pnpm vitest run -u` and review the diff; CLAUDE.md names the few that have commands of their own.
+- **Generated and golden files** are checked by tests. After a deliberate change, regenerate most of them with `pnpm vitest run -u` and review the diff; [docs/COMMANDS.md](docs/COMMANDS.md#generated-files) names the few that have commands of their own.
 - **One logical change per commit.**

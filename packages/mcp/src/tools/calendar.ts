@@ -5,7 +5,7 @@ import { failure, guarded, output } from '../result.ts';
 import { WorkFreeDay } from '../schemas.ts';
 import { READ_ONLY } from './annotations.ts';
 
-// Slovenian working days and deadlines (T8), offline: the calendar is pure, like core.
+// Slovenian working days and deadlines, offline: the calendar is pure, like core.
 
 const Operation = z.enum(['work_free_days', 'is_working_day', 'add_working_days', 'working_days_between', 'deadline']);
 

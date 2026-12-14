@@ -48,7 +48,7 @@ The server also offers ZIERDED as resources: an overview (`sloval://zierded`), e
 
 ## Reading images by path
 
-A model can't type out an image's bytes as a tool argument, so on this local server `upn_qr_parse` also takes an image file's full path. It reads only regular files on the computer's own drives, never a network path, and only PNG and JPEG up to 20 MB. It returns the content of a UPN QR code in the image, never another QR code's.
+A model can't type out an image's bytes as a tool argument, so on this local server `upn_qr_parse` also takes an image file's full path. It reads only regular files on the computer's own drives, never a network path (on Windows, a drive letter mapped to a share counts as a drive), and only PNG and JPEG up to 20 MB. It returns the content of a UPN QR code in the image, never another QR code's.
 
 An agent that has been misled by text it read could still point it at any file you can read. It would learn whether the file is there, whether it is over 20 MB, whether it is a PNG or JPEG, its size in pixels, how many QR codes it holds, and the content of a UPN QR code in it. To turn reading by path off, set `SLOVAL_LOCAL_FILES=off` in the server's environment.
 

@@ -75,3 +75,35 @@ So the rules, limits and examples may be used in sloval, a paid service included
 **KoSIT's report layout.** The recordings of KoSIT's daemon (`fixtures/kosit-daemon/`) are reports made by the stylesheets of KoSIT's [validator configuration for Peppol BIS](https://github.com/itplr-kosit/validator-configuration-bis) (release-3.0.21), so they hold those stylesheets' CSS and German text. The configuration is under the Apache License 2.0 with a `NOTICE`, which the root `NOTICE` repeats. The validator and its configuration themselves aren't in the repository: `scripts/kosit-lib.ts` and `services/kosit/Dockerfile` download them.
 
 The Peppol rule texts aren't copied: the Peppol explanations are our own wording, the tests read Peppol's Schematron from their download (`scripts/peppol-sources.ts`), and the recordings of KoSIT's daemon (`fixtures/kosit-daemon/`) say in place of the texts of Peppol's and national rules that they are left out (since 5 Dec 2026).
+
+## How sloval uses them
+
+Paths are in `docs/sources/`.
+
+- `eslog-2-0/eSLOG20_INVOIC_v200.xsd`: namespace `urn:eslog:2.00`. It imports `xmldsig-core-schema.xsd` from the same folder. The root is `Invoice` > `M_INVOIC Id="data"`, plus an optional `ds:Signature`. Names follow EDIFACT: `S_` segment, `G_SGn` group, `C_` composite, `D_` data element. For example, `S_BGM/C_C106/D_1004` is BT-1.
+- `eslog-2-0/sample_eSLOG20_INVOIC_v200_with_BT.xml` is the official sample with a `<!-- BT-n -->` comment on each element. It is the quickest way to find where a business term lives.
+- `eslog-2-0/EN16931_to_eSLOG2.0_v11.xlsx` lists the BT id, description and e-SLOG path for each EN 16931 term. It is the map between the zod model and e-SLOG.
+- `eslog-2-0/e-SLOG 2.0-1 julij 2019 SL.pdf` (general guidance) and `e-SLOG 2.0-2 julij 2019 SL.pdf` (document structure, 218 pp) are in Slovene. Their notice allows free use for electronic business and forbids changing the schemas.
+- `ubl-2.1/xsdrt/` holds the OASIS UBL 2.1 runtime schemas: `maindoc/UBL-Invoice-2.1.xsd` and `maindoc/UBL-CreditNote-2.1.xsd`, plus the `common/` modules they import, except the release's two copies of ETSI's XAdES schemas, which `etsi-xades/` replaces (`scripts/ubl-schemas.ts`). Peppol BIS 3.0 documents must pass them, and `packages/validate/src/schema.test.ts` checks that every official Peppol example does. `xmllint --noout --schema docs/sources/ubl-2.1/xsdrt/maindoc/UBL-Invoice-2.1.xsd <file.xml>` checks a file against this folder alone: it warns that the XAdES schemas are missing and skips them, so it doesn't check a signature's XAdES properties.
+- `etsi-xades/` is ETSI's XAdES schemas of EN 319 132-1 V1.3.1 from ETSI Forge, under BSD-3-Clause with their `LICENSE`. validate carries them in place of the UBL release's copies of TS 101 903's.
+- ZBS's documents, linked above:
+  - The UPN QR standard, v1.1. §5.1 covers the QR characteristics, and §5.2 has the 20-field table and the formula for the 411-character limit.
+  - The list of purpose codes (7 August 2019), the »current purpose code list« the standard refers to: ISO 20022 codes with Slovene names.
+  - The instructions for programmers on a registered issuer's UPN QR slip (December 2022, in Slovene and English): the most characters each field may hold (§2.1, §4: 33 for a name, street or place, 42 for the purpose) and a worked example of a code (§5). ZBS confirmed in December 2026 that refusing or shortening longer text follows the standard. It no longer registers or checks issuers.
+  - The rules for payment references (v1.4, in Slovene). §2 covers SI references: the models are in §2.2, and the MOD 11 check digit is in §2.2.2 and Annex 3. §3 covers RF references (ISO 11649), with the check digit in §3.2 and Annexes 4–5. Annexes 1–2 show UPN QR slips that use each kind.
+- `peppol-bis-3/peppol-bis-invoice-3-3.0.22-hotfix/` holds only CEN's Schematron (`rules/sch/CEN-EN16931-UBL.sch`, `CEN-EN16931-CII.sch`, EUPL 1.2) of Peppol BIS Billing 3.0 v3.0.22-hotfix (the May 2026 release, mandatory from 17 August 2026, with the October hotfix). The folder's name is the release, which the weekly check compares with Peppol's newest. The rest of the release isn't in the repository, as OpenPeppol states no licence for it: the tests download its UBL examples (`rules/examples/`) and Peppol's Schematron (`rules/sch/PEPPOL-EN16931-UBL.sch`), pinned in `scripts/peppol-sources.ts`. Its syntax binding (`structure/syntax/`), code lists (`structure/codelist/`) and per-rule test cases (`rules/unit-UBL-PEPPOL/`) are on OpenPeppol's GitHub. KoSIT has no configuration for the hotfix yet (1 December 2026), so KoSIT still applies v3.0.21's PEPPOL-EN16931-P0112, the only rule the hotfix changes: it rejects 384 between Slovak parties, and doesn't apply that rule to 389. The rule's explanation says so; take that sentence out when the KoSIT pin moves.
+- `eslog-2-0-guidance/` holds official guidance from the Nacionalni forum za e-račun, FURS and UJP. It is newer than the 2019 e-SLOG package, and where they differ it wins.
+  - The VAT-code guide (December 2024) explains when to use each VAT category code in Slovenia. It is the source for the Slovenian VAT rates: 22%, 9.5% and 5%.
+  - `primeri-davcne-kode/` holds 7 example invoices, one per VAT code, all valid against the XSD. They show how Slovenian parties are recorded:
+    - the registration number (matična številka) under `RFF 0199`;
+    - the seller's VAT ID (`VA`) and tax number (`AHP`), both with the `SI` prefix;
+    - the buyer's tax number (`AHP`) as 8 digits without a prefix.
+  - The VAT-group guide (August 2026) records extra party data as invoice notes with subject codes `SUR` and `CUR`. One note's text continues from `D_4440` into `D_4440_2`.
+- `working-days/` holds the sources for the calendar:
+  - the holiday act ZPDPD: the current consolidated text (from 17 October 2026) and the official one of 2005;
+  - the two acts that took 2 January off the work-free days and gave it back (ZUJF, ZPDPD-D);
+  - the Uradni list issue with ZOPNN-F (14 August 2023);
+  - the Obligations Code (OZ), whose Art. 62 counts deadlines;
+  - the government's English page, for the holiday names.
+- `zierded/` holds ZIERDED, the e-invoicing act (Uradni list RS 85/25): the signed Uradni list issue, and PISRS's text of the Act as data (`ZIERDED-pisrs.json`), the same words in clean form, which `test/zierded.test.ts` turns into `packages/core/src/compliance/zierded.generated.ts`.
+- `lookup/` holds FURS's description of its taxpayer list files, the open data portal's records of the FURS lists and of PRS, with their licence (CC BY 4.0), and the Commission's description of the VIES interfaces (CC BY 4.0). The data itself is downloaded by `pnpm lookup:import` and never committed.

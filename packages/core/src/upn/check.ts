@@ -24,7 +24,7 @@ const AMOUNT_MAX = 99_999_999_999;
 // The standard gives only the total, but ZBS's instructions for programmers set the most each text
 // field may hold on an issuer's slip: 33 characters for a name, street or place, and 42 for the
 // purpose. Longer text is an error on the slip sloval creates. In a code read from elsewhere it is a
-// warning, as bank apps read longer text whole (CLAUDE.md, T7).
+// warning, as bank apps read longer text whole (docs/TESTED.md).
 export const UPN_QR_PARTY_TEXT_MAX = 33;
 export const UPN_QR_PURPOSE_MAX = 42;
 

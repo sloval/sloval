@@ -8,8 +8,8 @@ import { readZipEntry } from '../packages/lookup/src/companies/zip.ts';
 
 /**
  * The list the codes come from, with the SHA-256 of its file and of the codes, joined with spaces. For a
- * new list, update all of this, and the date in packages/core/src/upn/check.ts, both NOTICE files,
- * docs/SOURCES.md and CLAUDE.md.
+ * new list, update all of this, and the date in packages/core/src/upn/check.ts, both NOTICE files and
+ * docs/SOURCES.md.
  */
 export const PURPOSE_CODE_LIST = {
   date: '7 August 2019',

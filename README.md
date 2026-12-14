@@ -6,7 +6,7 @@ From 1 January 2028, structured e-invoices are the only legal way for businesses
 
 ## Status
 
-Phase 1, task 10 of 10: the MCP server. Nothing is on npm yet, so it runs from this repository. The terms of the official specs it builds on are settled ([docs/SOURCES.md](docs/SOURCES.md)).
+The first phase, the toolkit and its MCP server, is built. Nothing is on npm yet, so it runs from this repository. The terms of the official specs it builds on are settled ([docs/SOURCES.md](docs/SOURCES.md)).
 
 What works today, offline unless noted:
 
@@ -48,15 +48,18 @@ pnpm --filter @sloval/mcp deploy --prod --config.node-linker=hoisted ../sloval-m
 
 The copy has no native code, so one built on Linux also runs on Windows or macOS.
 
-On this local server, `upn_qr_parse` can read an image file by its full path, since a model can't write out an image's bytes as an argument. It reads local files only, never a network path. Set `SLOVAL_LOCAL_FILES=off` to turn that off.
+On this local server, `upn_qr_parse` can read an image file by its full path, since a model can't write out an image's bytes as an argument. It reads files on the computer's drives, never a network path such as `\\server\share`. Set `SLOVAL_LOCAL_FILES=off` to turn that off.
 
 ## Development
 
-Run `pnpm install`, then `pnpm lint`, `pnpm typecheck`, `pnpm build` and `pnpm test`. The first `pnpm test` needs the network, to download OpenPeppol's example invoices into `.cache/`. CI runs these on Node 22, 24 and 26, runs the image tests on Windows, and checks the KoSIT container. [CLAUDE.md](CLAUDE.md) has the working rules, the architecture and every command.
+Run `pnpm install`, then `pnpm lint`, `pnpm typecheck`, `pnpm build` and `pnpm test`. The first `pnpm test` needs the network, to download OpenPeppol's example invoices into `.cache/`. CI runs these on Node 22, 24 and 26, runs the image tests on Windows, and checks the KoSIT container. [docs/COMMANDS.md](docs/COMMANDS.md) describes every command.
 
-- [docs/BRIEF.md](docs/BRIEF.md) covers scope, architecture, roadmap and the Phase 1 tasks.
+- [docs/architecture/](docs/architecture/README.md) says how each package works, and why.
+- [docs/BRIEF.md](docs/BRIEF.md) is the plan: scope, regulation, roadmap and risks.
 - [docs/SOURCES.md](docs/SOURCES.md) lists the official specs in `docs/sources/`, with where each came from and its licence.
+- [docs/TESTED.md](docs/TESTED.md) lists the bank apps and AI clients sloval was tried with.
 - [fixtures/README.md](fixtures/README.md) says where each test fixture comes from.
+- [CLAUDE.md](CLAUDE.md) has the rules for AI coding agents working on the code.
 - [CONTRIBUTING.md](CONTRIBUTING.md) says how to report a problem, and why pull requests from outside wait for a contributor licence agreement.
 
 ## Licence

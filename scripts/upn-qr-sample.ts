@@ -1,4 +1,4 @@
-// Writes a page of UPN QR test slips for scanning with bank apps (the manual check of T7). Each slip
+// Writes a page of UPN QR test slips for scanning with bank apps (docs/TESTED.md). Each slip
 // shows its code and the fields an app should fill in from it. Usage:
 //
 //   pnpm upn-qr:sample <recipient IBAN> [output.html]

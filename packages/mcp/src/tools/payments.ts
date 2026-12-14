@@ -26,7 +26,7 @@ import { failure, output } from '../result.ts';
 import { IbanCheck, InvoiceData, PaymentProblem, ReferenceCheck, UpnQr, UpnQrChecks } from '../schemas.ts';
 import { READ_ONLY } from './annotations.ts';
 
-// UPN QR codes, payment references and IBANs (T7), offline in core.
+// UPN QR codes, payment references and IBANs, offline in core.
 
 const UpnQrCreateOutput = z.strictObject({
   text: z.string().optional().describe("The code's text: 20 fields, each ending with LF, as the QR code holds it in ISO 8859-2. Absent when the data has errors."),
