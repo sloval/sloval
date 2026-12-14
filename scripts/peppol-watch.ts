@@ -11,10 +11,12 @@
 // digest, so it gets Java and Ubuntu security fixes only when the pin moves.
 // And it asks PISRS whether ZIERDED, the e-invoicing act that packages/core summarises, has a new
 // version, an implementing regulation or a planned change, any of which may change the topics.
+// Last, it looks for new or changed documents on ZBS's site (scripts/zbs-watch-lib.ts).
 // Exits non-zero when any is newer, saying what to update. CI runs it weekly.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { runtimeImage } from './kosit-lib.ts';
+import { zbsChanges } from './zbs-watch-lib.ts';
 
 const RELEASE_NOTES = 'https://docs.peppol.eu/poacc/billing/3.0/release-notes/';
 const KOSIT_RELEASES = 'https://api.github.com/repos/itplr-kosit/validator-configuration-bis/releases/latest';
@@ -174,6 +176,10 @@ async function main(): Promise<void> {
   const zierded = await zierdedChanges();
   console.log(`ZIERDED in PISRS: ${zierded.length === 0 ? 'the original text only, as the topics reflect' : zierded.join('; ')}.`);
 
+  // ZBS's is an ordinary website, not an API, so what can't be read there is reported beside the rest.
+  const zbs = await zbsChanges();
+  if (zbs.failures.length === 0 || zbs.changes.length > 0) console.log(`ZBS's documents: ${zbs.changes.length === 0 ? 'the ones known here' : zbs.changes.join('; ')}.`);
+
   const outdated: string[] = [];
   if (newestPeppol !== pinnedPeppol) {
     outdated.push(
@@ -193,6 +199,14 @@ async function main(): Promise<void> {
     outdated.push(
       `PISRS lists news for ZIERDED: ${zierded.join('; ')}. Read it, update the topics in packages/core/src/compliance/zierded.ts and ZIERDED_CHECKED, and the sources (docs/sources/zierded/, docs/SOURCES.md) for a new text; then add what you reflected to ZIERDED_VERSIONS or ZIERDED_REGULATIONS here.`,
     );
+  }
+  if (zbs.changes.length > 0) {
+    outdated.push(
+      `ZBS's site has changed: ${zbs.changes.join('; ')}. If it concerns UPN QR, purpose codes or payment references, compare it with what sloval follows and update the code, docs/SOURCES.md and the dates in the NOTICE files (for a new purpose code list, scripts/purpose-codes-lib.ts). Then update ZBS_KNOWN or ZBS_FOLLOWED in scripts/zbs-watch-lib.ts.`,
+    );
+  }
+  if (zbs.failures.length > 0) {
+    outdated.push(`Part of ZBS's site couldn't be checked: ${zbs.failures.join('; ')}. Run it again; if it keeps failing, look at the pages by hand and fix scripts/zbs-watch-lib.ts.`);
   }
   if (outdated.length > 0) {
     for (const line of outdated) console.error(line);

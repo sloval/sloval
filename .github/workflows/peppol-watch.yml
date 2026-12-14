@@ -5,7 +5,9 @@ name: Release watch
 # docs/sources is out, so the rules and the KoSIT check get updated before it becomes mandatory.
 # It also fails when the KoSIT container's Java image has a newer build, which may carry security
 # fixes the pinned one lacks, and when PISRS lists a new version of ZIERDED, the e-invoicing act,
-# or an implementing regulation or planned change for it.
+# or an implementing regulation or planned change for it. And it fails when ZBS's pages on
+# standards and payments list a new file or drop one, when a document sloval follows is gone or has
+# another size, or when that can't be checked.
 on:
   schedule:
     - cron: '17 6 * * 1'
