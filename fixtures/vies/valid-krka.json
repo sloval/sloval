@@ -1,0 +1,29 @@
+{
+  "vatNumber": "SI82646716",
+  "testService": false,
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+  "request": {
+    "countryCode": "SI",
+    "vatNumber": "82646716"
+  },
+  "status": 200,
+  "body": {
+    "countryCode": "SI",
+    "vatNumber": "82646716",
+    "requestDate": "2026-12-05T09:00:00.000Z",
+    "valid": true,
+    "requestIdentifier": "",
+    "name": "KRKA, TOVARNA ZDRAVIL, D.D., NOVO MESTO",
+    "address": "ŠMARJEŠKA CESTA 6, 8501 NOVO MESTO",
+    "traderName": "---",
+    "traderStreet": "---",
+    "traderPostalCode": "---",
+    "traderCity": "---",
+    "traderCompanyType": "---",
+    "traderNameMatch": "NOT_PROCESSED",
+    "traderStreetMatch": "NOT_PROCESSED",
+    "traderPostalCodeMatch": "NOT_PROCESSED",
+    "traderCityMatch": "NOT_PROCESSED",
+    "traderCompanyTypeMatch": "NOT_PROCESSED"
+  }
+}

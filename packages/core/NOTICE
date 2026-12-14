@@ -1,0 +1,42 @@
+@sloval/core
+Copyright 2026 Jure Sršen
+
+This package is licensed under the Apache License, Version 2.0 (LICENSE).
+
+This notice names the sources of the material from others in this package. That material keeps its
+own terms; the licence of this package doesn't apply to it.
+
+e-SLOG 2.0
+
+  Source: e-SLOG 2.0, Gospodarska zbornica Slovenije (GZS), https://www.epos.si/eslog
+
+e-SLOG is a trademark of Gospodarska zbornica Slovenije. This package holds:
+
+- the Slovene names of the EN 16931 business terms and the e-SLOG national extensions, transcribed
+  from Annex A.1 of the e-SLOG 2.0 manual, part 2 (e-SLOG 2.0 Elektronski račun – 2. del: Sestava
+  dokumenta, August 2019), in dist/model/terms-sl.js (src/model/terms-sl.ts in the repository);
+- the English business term names as the e-SLOG 2.0 mapping to EN 16931 gives them
+  (EN16931_to_eSLOG2.0_v11.xlsx), those of the national extensions (NBG-01 to NBG-05) among them,
+  in the model's field descriptions: dist/model/invoice.js (src/model/invoice.ts in the
+  repository) and schema/invoice.schema.json.
+
+The manual's notice says their use for electronic business is free of charge. On 18 November 2026,
+epos.si wrote that published documentation must name its source.
+
+ZBS's payment standards
+
+  Source: Združenje bank Slovenije (ZBS), https://www.zbs-giz.si
+
+This package follows ZBS's UPN QR standard (v1.1), its instructions for programmers on registered
+issuers' UPN QR slips (December 2022) and its rules for payment references (v1.4, November 2023):
+the fields and their limits, the reference models and check digits, and the codes on ZBS's list of
+purpose codes (7 August 2019). ZBS allows its standards' content in software with the source named.
+Such use doesn't mean that ZBS approves, endorses or certifies sloval.
+
+Noto Sans
+
+  Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+  Licence: SIL Open Font License, Version 1.1 (fonts/OFL.txt)
+
+dist/render/fonts.generated.js (src/render/fonts.generated.ts in the repository) holds Noto Sans
+Regular and Bold, unchanged, which the PDF renderer embeds.

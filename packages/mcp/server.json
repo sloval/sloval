@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sloval/sloval",
+  "title": "sloval",
+  "description": "Slovenian e-invoices (e-SLOG 2.0, Peppol UBL), UPN QR payment slips and working days",
+  "repository": {
+    "url": "https://github.com/sloval/sloval",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "version": "0.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@sloval/mcp",
+      "version": "0.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SLOVAL_LOCAL_FILES",
+          "description": "Set to off to stop upn_qr_parse reading image files by their path",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

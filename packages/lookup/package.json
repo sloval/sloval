@@ -1,0 +1,82 @@
+{
+  "name": "@sloval/lookup",
+  "version": "0.0.0",
+  "description": "Slovenian working days and deadlines, company lookups from FURS and AJPES open data, and the EU VIES VAT check",
+  "private": true,
+  "license": "Apache-2.0",
+  "keywords": [
+    "slovenia",
+    "working-days",
+    "holidays",
+    "company-lookup",
+    "vat",
+    "vies",
+    "furs",
+    "ajpes"
+  ],
+  "homepage": "https://github.com/sloval/sloval/tree/main/packages/lookup#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sloval/sloval.git",
+    "directory": "packages/lookup"
+  },
+  "bugs": {
+    "url": "https://github.com/sloval/sloval/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.16"
+  },
+  "exports": {
+    ".": {
+      "@sloval/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./calendar": {
+      "@sloval/source": "./src/calendar/index.ts",
+      "types": "./dist/calendar/index.d.ts",
+      "default": "./dist/calendar/index.js"
+    },
+    "./companies": {
+      "@sloval/source": "./src/companies/index.ts",
+      "types": "./dist/companies/index.d.ts",
+      "default": "./dist/companies/index.js"
+    },
+    "./vies": {
+      "@sloval/source": "./src/vies/index.ts",
+      "types": "./dist/vies/index.d.ts",
+      "default": "./dist/vies/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./calendar": {
+        "types": "./dist/calendar/index.d.ts",
+        "default": "./dist/calendar/index.js"
+      },
+      "./companies": {
+        "types": "./dist/companies/index.d.ts",
+        "default": "./dist/companies/index.js"
+      },
+      "./vies": {
+        "types": "./dist/vies/index.d.ts",
+        "default": "./dist/vies/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true, maxRetries: 3 })\" && tsc -p tsconfig.build.json",
+    "prepack": "pnpm run build"
+  }
+}

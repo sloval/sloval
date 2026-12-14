@@ -1,0 +1,12 @@
+@sloval/lookup
+Copyright 2026 Jure Sršen
+
+This package is licensed under the Apache License, Version 2.0 (LICENSE).
+
+The company data it imports, from FURS and AJPES (PRS), is under CC BY 4.0 and isn't part of the
+package: each result names its sources, with when each was downloaded and last changed.
+
+The English names of the work-free days (workFreeDays in @sloval/lookup/calendar) are the government's, from
+https://www.gov.si/en/topics/national-holidays/ (GOV.SI, Ministry of the Economy, Labour and Sport),
+reused as the access to public information act (ZDIJZ, Art. 34.a) allows, with the source named. The
+Slovene names are the holiday act's (ZPDPD), an official legislative text.

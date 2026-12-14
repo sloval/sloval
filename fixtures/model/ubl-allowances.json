@@ -1,0 +1,308 @@
+{
+  "number": "HB-0142",
+  "issueDate": "2017-11-13",
+  "typeCode": "380",
+  "currencyCode": "EUR",
+  "vatAccountingCurrencyCode": "SEK",
+  "vatPointDate": "2017-12-01",
+  "dueDate": "2017-12-01",
+  "buyerReference": "FJ-4471",
+  "contractReference": "Framework agreement 7",
+  "invoicedObjectIdentifier": {
+    "id": "OBJ-2210",
+    "schemeId": "ABT"
+  },
+  "buyerAccountingReference": "4100:220:7781",
+  "paymentTerms": "Pay within 10 days for a 2% discount",
+  "notes": [
+    {
+      "note": "Our warehouse is closed between Christmas and New Year."
+    }
+  ],
+  "processControl": {
+    "businessProcessType": "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0",
+    "specificationIdentifier": "urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0"
+  },
+  "seller": {
+    "name": "Hollin Brook Supplies Ltd",
+    "tradingName": "Hollin Brook",
+    "identifiers": [
+      {
+        "id": "99887766"
+      }
+    ],
+    "legalRegistrationId": {
+      "id": "GB983294"
+    },
+    "vatId": "GB1232434",
+    "additionalLegalInfo": "Registered in England and Wales",
+    "electronicAddress": {
+      "id": "7300010000001",
+      "schemeId": "0088"
+    },
+    "address": {
+      "line1": "12 Mill Lane",
+      "line2": "PO Box 47",
+      "city": "Leeds",
+      "postCode": "LS1 4AB",
+      "countryCode": "GB"
+    }
+  },
+  "buyer": {
+    "name": "Norrväg Logistik AB",
+    "tradingName": "Norrväg",
+    "identifier": {
+      "id": "4598375937",
+      "schemeId": "0002"
+    },
+    "legalRegistrationId": {
+      "id": "39937423947",
+      "schemeId": "0183"
+    },
+    "vatId": "SE4598375937",
+    "electronicAddress": {
+      "id": "4598375937",
+      "schemeId": "0002"
+    },
+    "address": {
+      "line1": "Storgatan 9",
+      "line2": "Box 315",
+      "city": "Uppsala",
+      "postCode": "753 20",
+      "countrySubdivision": "Uppland",
+      "countryCode": "SE"
+    },
+    "contact": {
+      "point": "Maja Lind",
+      "telephone": "018 445 566",
+      "email": "invoices@norrvag.example"
+    }
+  },
+  "delivery": {
+    "partyName": "Norrväg Warehouse",
+    "locationId": {
+      "id": "7300010000001",
+      "schemeId": "0088"
+    },
+    "actualDeliveryDate": "2017-11-01",
+    "address": {
+      "line1": "Hamngatan 4",
+      "line2": "Hall C",
+      "line3": "Dock 3",
+      "city": "Uppsala",
+      "postCode": "753 30",
+      "countrySubdivision": "Uppland",
+      "countryCode": "SE"
+    }
+  },
+  "invoicingPeriod": {
+    "startDate": "2017-12-01",
+    "endDate": "2017-12-31"
+  },
+  "paymentInstructions": {
+    "meansCode": "30",
+    "meansText": "Bank transfer",
+    "remittanceInformation": "HB-0142",
+    "creditTransfers": [
+      {
+        "accountId": "HB-ACCOUNT-0042",
+        "accountName": "Hollin Brook Supplies",
+        "serviceProviderId": "HOLLGB2L"
+      }
+    ]
+  },
+  "allowances": [
+    {
+      "amount": 20000,
+      "vatCategoryCode": "S",
+      "vatRate": "25",
+      "reason": "Volume discount",
+      "reasonCode": "95"
+    }
+  ],
+  "charges": [
+    {
+      "amount": 20000,
+      "baseAmount": 100000,
+      "percentage": "20",
+      "vatCategoryCode": "S",
+      "vatRate": "25",
+      "reason": "Cleaning of containers",
+      "reasonCode": "CG"
+    }
+  ],
+  "totals": {
+    "lineNetTotal": 590000,
+    "allowanceTotal": 20000,
+    "chargeTotal": 20000,
+    "totalWithoutVat": 590000,
+    "vatTotal": 122500,
+    "vatTotalInAccountingCurrency": 932400,
+    "totalWithVat": 712500,
+    "paidAmount": 100000,
+    "amountDue": 612500
+  },
+  "vatBreakdown": [
+    {
+      "taxableAmount": 490000,
+      "taxAmount": 122500,
+      "categoryCode": "S",
+      "rate": "25"
+    },
+    {
+      "taxableAmount": 100000,
+      "taxAmount": 0,
+      "categoryCode": "E",
+      "rate": "0",
+      "exemptionReason": "Exempt financial service"
+    }
+  ],
+  "supportingDocuments": [
+    {
+      "reference": "SPEC-88",
+      "description": "Delivery specification",
+      "externalLocation": "www.example.com/spec-88"
+    }
+  ],
+  "lines": [
+    {
+      "id": "1",
+      "note": "Delivered in two parts",
+      "quantity": "10",
+      "unitCode": "C62",
+      "netAmount": 400000,
+      "buyerAccountingReference": "Cost centre 12",
+      "allowances": [
+        {
+          "amount": 10100,
+          "reason": "Volume discount",
+          "reasonCode": "95"
+        }
+      ],
+      "charges": [
+        {
+          "amount": 100,
+          "baseAmount": 10000,
+          "percentage": "1",
+          "reason": "Cleaning of containers",
+          "reasonCode": "CG"
+        }
+      ],
+      "price": {
+        "netPrice": "410",
+        "discount": "40",
+        "grossPrice": "450",
+        "baseQuantity": "1",
+        "baseQuantityUnitCode": "C62"
+      },
+      "vat": {
+        "categoryCode": "S",
+        "rate": "25.0"
+      },
+      "item": {
+        "name": "Oak planks, 2 m",
+        "description": "Kiln-dried oak, 25 mm",
+        "sellerId": "HB-1077",
+        "classifications": [
+          {
+            "id": "09348023",
+            "schemeId": "SRV"
+          }
+        ],
+        "originCountry": "NO"
+      }
+    },
+    {
+      "id": "2",
+      "note": "Delivered in two parts",
+      "quantity": "10",
+      "unitCode": "C62",
+      "netAmount": 100000,
+      "purchaseOrderLineReference": "124",
+      "buyerAccountingReference": "Cost centre 12",
+      "period": {
+        "startDate": "2017-12-01",
+        "endDate": "2017-12-05"
+      },
+      "price": {
+        "netPrice": "200",
+        "baseQuantity": "2",
+        "baseQuantityUnitCode": "C62"
+      },
+      "vat": {
+        "categoryCode": "E",
+        "rate": "0.0"
+      },
+      "item": {
+        "name": "Oak planks, 2 m",
+        "description": "Kiln-dried oak, 25 mm",
+        "sellerId": "HB-1077",
+        "classifications": [
+          {
+            "id": "86776",
+            "schemeId": "SRV"
+          }
+        ],
+        "attributes": [
+          {
+            "name": "Finish",
+            "value": "Oiled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "note": "Delivered in two parts",
+      "quantity": "10",
+      "unitCode": "C62",
+      "netAmount": 90000,
+      "purchaseOrderLineReference": "124",
+      "buyerAccountingReference": "Cost centre 12",
+      "period": {
+        "startDate": "2017-12-01",
+        "endDate": "2017-12-05"
+      },
+      "allowances": [
+        {
+          "amount": 10100,
+          "reason": "Volume discount",
+          "reasonCode": "95"
+        }
+      ],
+      "charges": [
+        {
+          "amount": 100,
+          "baseAmount": 10000,
+          "percentage": "1",
+          "reason": "Handling",
+          "reasonCode": "CG"
+        }
+      ],
+      "price": {
+        "netPrice": "100"
+      },
+      "vat": {
+        "categoryCode": "S",
+        "rate": "25.0"
+      },
+      "item": {
+        "name": "Oak planks, 2 m",
+        "description": "Kiln-dried oak, 25 mm",
+        "sellerId": "HB-1077",
+        "classifications": [
+          {
+            "id": "86776",
+            "schemeId": "SRV"
+          }
+        ],
+        "attributes": [
+          {
+            "name": "Finish",
+            "value": "Oiled"
+          }
+        ]
+      }
+    }
+  ]
+}

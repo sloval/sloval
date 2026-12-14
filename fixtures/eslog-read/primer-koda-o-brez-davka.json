@@ -1,0 +1,191 @@
+{
+  "issues": [
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/S_FTX[3]/D_4453",
+      "value": "CRT"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/S_FTX[6]/D_4453",
+      "value": "TYP"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/S_FTX[7]/D_4453",
+      "value": "REF"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/S_FII/D_3035",
+      "value": "BB"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/S_FII/C_C078/D_3194",
+      "value": "SI56010000000000000"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[1]/S_RFF/C_C506/D_1153",
+      "value": "AHP"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[1]/S_RFF/C_C506/D_1154",
+      "value": "SI44223366"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[2]/S_RFF/C_C506/D_1153",
+      "value": "0199"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[2]/S_RFF/C_C506/D_1154",
+      "value": "7654321000"
+    }
+  ],
+  "invoice": {
+    "number": "30-2022",
+    "issueDate": "2022-01-17",
+    "typeCode": "380",
+    "currencyCode": "EUR",
+    "dueDate": "2022-02-17",
+    "purchaseOrderReference": "N-2022-10",
+    "notes": [
+      {
+        "subjectCode": "PMD",
+        "note": "Račun št. 30-2022"
+      },
+      {
+        "subjectCode": "GEN",
+        "note": "Račun"
+      },
+      {
+        "subjectCode": "GEN",
+        "note": "Naročilo kupca"
+      }
+    ],
+    "processControl": {
+      "specificationIdentifier": "urn:cen.eu:en16931:2017"
+    },
+    "seller": {
+      "name": "SONČNA UPRAVA",
+      "legalRegistrationId": {
+        "id": "1234567000",
+        "schemeId": "0199"
+      },
+      "taxRegistrationId": "12345678",
+      "additionalLegalInfo": "Račun pripravil\nIME PRIIMEK",
+      "address": {
+        "line1": "SONČNA CESTA 4",
+        "city": "LJUBLJANA",
+        "postCode": "1000",
+        "countrySubdivision": "Slovenija",
+        "countryCode": "SI"
+      },
+      "contact": {
+        "point": "IME PRIIMEK"
+      }
+    },
+    "buyer": {
+      "name": "FIRMA D.O.O.",
+      "legalRegistrationId": {
+        "id": "7654321000",
+        "schemeId": "0199"
+      },
+      "address": {
+        "line1": "STARA CESTA 1",
+        "city": "KRANJ",
+        "postCode": "4000",
+        "countrySubdivision": "Slovenija",
+        "countryCode": "SI"
+      }
+    },
+    "delivery": {
+      "partyName": "FIRMA D.O.O.",
+      "actualDeliveryDate": "2022-01-10",
+      "address": {
+        "line1": "STARA CESTA 1",
+        "city": "KRANJ",
+        "postCode": "4000",
+        "countrySubdivision": "Slovenija",
+        "countryCode": "SI"
+      }
+    },
+    "paymentInstructions": {
+      "meansCode": "30",
+      "remittanceInformation": "SI0030-2022",
+      "creditTransfers": [
+        {
+          "accountId": "SI56011000000000000"
+        }
+      ]
+    },
+    "totals": {
+      "lineNetTotal": 5000,
+      "totalWithoutVat": 5000,
+      "vatTotal": 0,
+      "totalWithVat": 5000,
+      "amountDue": 5000
+    },
+    "vatBreakdown": [
+      {
+        "taxableAmount": 5000,
+        "taxAmount": 0,
+        "categoryCode": "O",
+        "exemptionReason": "94. člen ZDDV-1 - Nismo zavezanci za plačilo DDV."
+      }
+    ],
+    "lines": [
+      {
+        "id": "1",
+        "quantity": "1",
+        "unitCode": "C62",
+        "netAmount": 5000,
+        "allowances": [
+          {
+            "amount": 0,
+            "baseAmount": 5000,
+            "percentage": "0",
+            "reasonCode": "95"
+          }
+        ],
+        "price": {
+          "netPrice": "50.0000",
+          "grossPrice": "50.0000"
+        },
+        "vat": {
+          "categoryCode": "O"
+        },
+        "item": {
+          "name": "Preverjanje znanja"
+        },
+        "si": {
+          "vatTaxableAmount": 5000
+        }
+      }
+    ],
+    "si": {
+      "routing": {
+        "buyerIban": "SI56010000000000000",
+        "buyerBic": "HDELSI2XXXX",
+        "buyerTaxNumber": "SI44223366"
+      },
+      "paymentAutomation": {
+        "paymentMethod": "0",
+        "paymentPurpose": "OTHR"
+      }
+    }
+  }
+}

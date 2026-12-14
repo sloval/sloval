@@ -1,0 +1,18 @@
+{
+  "vatNumber": "XX12345678",
+  "testService": false,
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+  "request": {
+    "countryCode": "XX",
+    "vatNumber": "12345678"
+  },
+  "status": 200,
+  "body": {
+    "actionSucceed": false,
+    "errorWrappers": [
+      {
+        "error": "INVALID_INPUT"
+      }
+    ]
+  }
+}

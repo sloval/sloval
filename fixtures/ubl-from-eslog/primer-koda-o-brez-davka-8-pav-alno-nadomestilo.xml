@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+	<cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+	<cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+	<cbc:ID>30-2022</cbc:ID>
+	<cbc:IssueDate>2022-01-17</cbc:IssueDate>
+	<cbc:DueDate>2022-02-17</cbc:DueDate>
+	<cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+	<cbc:Note>Račun št. 30-2022
+Račun
+Naročilo kupca</cbc:Note>
+	<cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+	<cac:OrderReference>
+		<cbc:ID>N-1/2022</cbc:ID>
+	</cac:OrderReference>
+	<cac:AccountingSupplierParty>
+		<cac:Party>
+			<cac:PostalAddress>
+				<cbc:StreetName>SADJARSKA ULICA 3</cbc:StreetName>
+				<cbc:CityName>LJUBLJANA</cbc:CityName>
+				<cbc:PostalZone>1000</cbc:PostalZone>
+				<cbc:CountrySubentity>SLOVENIJA</cbc:CountrySubentity>
+				<cac:Country>
+					<cbc:IdentificationCode>SI</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>10102020</cbc:CompanyID>
+				<cac:TaxScheme>
+					<cbc:ID>TAX</cbc:ID>
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>SADJARSTVO JANEZ</cbc:RegistrationName>
+				<cbc:CompanyID>1234567000</cbc:CompanyID>
+				<cbc:CompanyLegalForm>Račun pripravil
+IME PRIIMEK</cbc:CompanyLegalForm>
+			</cac:PartyLegalEntity>
+			<cac:Contact>
+				<cbc:Name>IME PRIIMEK</cbc:Name>
+			</cac:Contact>
+		</cac:Party>
+	</cac:AccountingSupplierParty>
+	<cac:AccountingCustomerParty>
+		<cac:Party>
+			<cac:PostalAddress>
+				<cbc:StreetName>STARI TRG 1</cbc:StreetName>
+				<cbc:CityName>LJUBLJANA</cbc:CityName>
+				<cbc:PostalZone>1000</cbc:PostalZone>
+				<cbc:CountrySubentity>Slovenija</cbc:CountrySubentity>
+				<cac:Country>
+					<cbc:IdentificationCode>SI</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>DOM STAREJŠIH OBČANOV</cbc:RegistrationName>
+				<cbc:CompanyID>1234567000</cbc:CompanyID>
+			</cac:PartyLegalEntity>
+		</cac:Party>
+	</cac:AccountingCustomerParty>
+	<cac:Delivery>
+		<cbc:ActualDeliveryDate>2022-01-14</cbc:ActualDeliveryDate>
+		<cac:DeliveryLocation>
+			<cac:Address>
+				<cbc:StreetName>STARI TRG 1</cbc:StreetName>
+				<cbc:CityName>LJUBLJANA</cbc:CityName>
+				<cbc:PostalZone>1000</cbc:PostalZone>
+				<cbc:CountrySubentity>Slovenija</cbc:CountrySubentity>
+				<cac:Country>
+					<cbc:IdentificationCode>SI</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:Address>
+		</cac:DeliveryLocation>
+		<cac:DeliveryParty>
+			<cac:PartyName>
+				<cbc:Name>DOM STAREJŠIH OBČANOV</cbc:Name>
+			</cac:PartyName>
+		</cac:DeliveryParty>
+	</cac:Delivery>
+	<cac:PaymentMeans>
+		<cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>
+		<cbc:PaymentID>SI99</cbc:PaymentID>
+		<cac:PayeeFinancialAccount>
+			<cbc:ID>SI56020111111111100</cbc:ID>
+			<cac:FinancialInstitutionBranch>
+				<cbc:ID>LJBASIX0XXX</cbc:ID>
+			</cac:FinancialInstitutionBranch>
+		</cac:PayeeFinancialAccount>
+	</cac:PaymentMeans>
+	<cac:AllowanceCharge>
+		<cbc:ChargeIndicator>true</cbc:ChargeIndicator>
+		<cbc:AllowanceChargeReason>Pavšalno nadomestilo 8%</cbc:AllowanceChargeReason>
+		<cbc:MultiplierFactorNumeric>8</cbc:MultiplierFactorNumeric>
+		<cbc:Amount currencyID="EUR">4.96</cbc:Amount>
+		<cbc:BaseAmount currencyID="EUR">62.00</cbc:BaseAmount>
+		<cac:TaxCategory>
+			<cbc:ID>O</cbc:ID>
+			<cac:TaxScheme>
+				<cbc:ID>VAT</cbc:ID>
+			</cac:TaxScheme>
+		</cac:TaxCategory>
+	</cac:AllowanceCharge>
+	<cac:TaxTotal>
+		<cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="EUR">62.00</cbc:TaxableAmount>
+			<cbc:TaxAmount currencyID="EUR">0.00</cbc:TaxAmount>
+			<cac:TaxCategory>
+				<cbc:ID>O</cbc:ID>
+				<cbc:TaxExemptionReason>DDV ni obračunan v skladu s 94. členom ZDDV-1. 
+Pravica do pavšalnega nadomestila v skladu s 95. členom ZDDV -1: Ime in naslov imetnika dovoljenja ter številka in datum dovoljenja za uveljavljanje pravice do pavšalnega nadomestila.</cbc:TaxExemptionReason>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+	</cac:TaxTotal>
+	<cac:LegalMonetaryTotal>
+		<cbc:LineExtensionAmount currencyID="EUR">62.00</cbc:LineExtensionAmount>
+		<cbc:TaxExclusiveAmount currencyID="EUR">66.96</cbc:TaxExclusiveAmount>
+		<cbc:TaxInclusiveAmount currencyID="EUR">66.96</cbc:TaxInclusiveAmount>
+		<cbc:ChargeTotalAmount currencyID="EUR">4.96</cbc:ChargeTotalAmount>
+		<cbc:PayableAmount currencyID="EUR">66.96</cbc:PayableAmount>
+	</cac:LegalMonetaryTotal>
+	<cac:InvoiceLine>
+		<cbc:ID>0</cbc:ID>
+		<cbc:InvoicedQuantity unitCode="KGM">30</cbc:InvoicedQuantity>
+		<cbc:LineExtensionAmount currencyID="EUR">36.00</cbc:LineExtensionAmount>
+		<cac:Item>
+			<cbc:Name>JABOLKA</cbc:Name>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>O</cbc:ID>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="EUR">1.20</cbc:PriceAmount>
+			<cac:AllowanceCharge>
+				<cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+				<cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+				<cbc:BaseAmount currencyID="EUR">1.20</cbc:BaseAmount>
+			</cac:AllowanceCharge>
+		</cac:Price>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>1</cbc:ID>
+		<cbc:InvoicedQuantity unitCode="KGM">20</cbc:InvoicedQuantity>
+		<cbc:LineExtensionAmount currencyID="EUR">26.00</cbc:LineExtensionAmount>
+		<cac:Item>
+			<cbc:Name>HRUŠKE</cbc:Name>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>O</cbc:ID>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="EUR">1.30</cbc:PriceAmount>
+			<cac:AllowanceCharge>
+				<cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+				<cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+				<cbc:BaseAmount currencyID="EUR">1.30</cbc:BaseAmount>
+			</cac:AllowanceCharge>
+		</cac:Price>
+	</cac:InvoiceLine>
+</Invoice>

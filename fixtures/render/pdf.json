@@ -1,0 +1,54 @@
+{
+  "model/eslog-sample.json": {
+    "pages": 3,
+    "sha256": "d899e21b2b390a083069e50bdc351d5749d328528ceb5016b97d219a27e3fb6f"
+  },
+  "model/ubl-allowances.json": {
+    "pages": 2,
+    "sha256": "9b78b7b897af868fb9f07ff93e437e7eff1d408d83f43123f7ab2b4b12626488"
+  },
+  "model/ubl-credit-note.json": {
+    "pages": 2,
+    "sha256": "c8bc0a3c1650390095fe1df5d5db7cf92fa2d28e03d52442d5c1c43d14ed6b59"
+  },
+  "model/ubl-exempt.json": {
+    "pages": 1,
+    "sha256": "0b458c5c13224f8aa9a798c00192c40d76298efc40d94d5640f91d8d92557a66"
+  },
+  "model/ubl-invoice.json": {
+    "pages": 2,
+    "sha256": "fc8b032f2744e398d9f2f5bd81ef48808cd9b6c80bf73de9dfdaba5f4bc60ec4"
+  },
+  "eslog-read/primer-koda-ae-stopnja-0.json": {
+    "pages": 2,
+    "sha256": "66ae0f684adaf187a068e2ec751f417131b6c66c1c79c25b88eda2fce8751da0"
+  },
+  "eslog-read/primer-koda-ae-stopnja-22.json": {
+    "pages": 1,
+    "sha256": "e1e91301bf06063ecc46d6872fae17f155b96e0dff938653a0c359790f8c40e2"
+  },
+  "eslog-read/primer-koda-e-stopnja-0.json": {
+    "pages": 1,
+    "sha256": "589b1649ac48cc355d5ae21c1ee6520399dc9ac28ddfddbf9d2b1a19c80c39a6"
+  },
+  "eslog-read/primer-koda-k-stopnja-0.json": {
+    "pages": 1,
+    "sha256": "b412fecb87f4d84edbe90a598ca742483a00f431f121ae74edfc6f83d9a05ad0"
+  },
+  "eslog-read/primer-koda-o-brez-davka-8-pav-alno-nadomestilo.json": {
+    "pages": 1,
+    "sha256": "267b8fe57e7eb884105f9875fffd9bb537f15206f27ed15ebfdc734f7c259ac1"
+  },
+  "eslog-read/primer-koda-o-brez-davka.json": {
+    "pages": 1,
+    "sha256": "2f3b92a37a52d9ba0c1318f3d69a10f2f5e883cd57ca21df23d15dd2c37671fd"
+  },
+  "eslog-read/primer-koda-s-stopnja-22-9.5.json": {
+    "pages": 1,
+    "sha256": "0452dd748d4eb6c4cb734721636cbefdf0d6b9b475e5203beb6ab9eeeb14f309"
+  },
+  "payable standard-rate example": {
+    "pages": 1,
+    "sha256": "8fa1631852f230cfa83f76722a0f454b8d51cd34982a81e8ee32f22dc68e9295"
+  }
+}

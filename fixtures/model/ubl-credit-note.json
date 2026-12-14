@@ -1,0 +1,188 @@
+{
+  "number": "HB-0117",
+  "issueDate": "2017-11-13",
+  "typeCode": "381",
+  "currencyCode": "EUR",
+  "buyerReference": "FJ-4471",
+  "buyerAccountingReference": "4100:220:7781",
+  "paymentTerms": "Pay within 10 days for a 2% discount",
+  "notes": [
+    {
+      "note": "Our warehouse is closed between Christmas and New Year."
+    }
+  ],
+  "processControl": {
+    "businessProcessType": "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0",
+    "specificationIdentifier": "urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0"
+  },
+  "precedingInvoices": [
+    {
+      "number": "HB-0101"
+    }
+  ],
+  "seller": {
+    "name": "Hollin Brook Supplies Ltd",
+    "tradingName": "Hollin Brook",
+    "identifiers": [
+      {
+        "id": "99887766"
+      }
+    ],
+    "legalRegistrationId": {
+      "id": "GB983294"
+    },
+    "vatId": "GB1232434",
+    "electronicAddress": {
+      "id": "9482348239847239874",
+      "schemeId": "0088"
+    },
+    "address": {
+      "line1": "12 Mill Lane",
+      "line2": "PO Box 47",
+      "city": "Leeds",
+      "postCode": "LS1 4AB",
+      "countryCode": "GB"
+    }
+  },
+  "buyer": {
+    "name": "Norrväg Logistik AB",
+    "tradingName": "Norrväg",
+    "identifier": {
+      "id": "FR23342",
+      "schemeId": "0002"
+    },
+    "legalRegistrationId": {
+      "id": "39937423947",
+      "schemeId": "0183"
+    },
+    "vatId": "SE4598375937",
+    "electronicAddress": {
+      "id": "FR23342",
+      "schemeId": "0002"
+    },
+    "address": {
+      "line1": "Storgatan 9",
+      "line2": "Box 315",
+      "city": "Uppsala",
+      "postCode": "753 20",
+      "countryCode": "SE"
+    },
+    "contact": {
+      "point": "Maja Lind",
+      "telephone": "018 445 566",
+      "email": "invoices@norrvag.example"
+    }
+  },
+  "delivery": {
+    "partyName": "Norrväg Warehouse",
+    "locationId": {
+      "id": "9483759475923478",
+      "schemeId": "0088"
+    },
+    "actualDeliveryDate": "2017-11-01",
+    "address": {
+      "line1": "Hamngatan 4",
+      "line2": "Hall C",
+      "city": "Uppsala",
+      "postCode": "753 30",
+      "countryCode": "SE"
+    }
+  },
+  "paymentInstructions": {
+    "meansCode": "30",
+    "meansText": "Bank transfer",
+    "remittanceInformation": "HB-0117",
+    "creditTransfers": [
+      {
+        "accountId": "HB-ACCOUNT-0042",
+        "accountName": "Hollin Brook Supplies",
+        "serviceProviderId": "HOLLGB2L"
+      }
+    ]
+  },
+  "charges": [
+    {
+      "amount": 2500,
+      "vatCategoryCode": "S",
+      "vatRate": "25.0",
+      "reason": "Freight insurance"
+    }
+  ],
+  "totals": {
+    "lineNetTotal": 130000,
+    "chargeTotal": 2500,
+    "totalWithoutVat": 132500,
+    "vatTotal": 33125,
+    "totalWithVat": 165625,
+    "amountDue": 165625
+  },
+  "vatBreakdown": [
+    {
+      "taxableAmount": 132500,
+      "taxAmount": 33125,
+      "categoryCode": "S",
+      "rate": "25.0"
+    }
+  ],
+  "lines": [
+    {
+      "id": "1",
+      "quantity": "7",
+      "unitCode": "DAY",
+      "netAmount": 280000,
+      "purchaseOrderLineReference": "123",
+      "buyerAccountingReference": "Cost centre 12",
+      "price": {
+        "netPrice": "400"
+      },
+      "vat": {
+        "categoryCode": "S",
+        "rate": "25.0"
+      },
+      "item": {
+        "name": "Oak planks, 2 m",
+        "description": "Kiln-dried oak, 25 mm",
+        "standardId": {
+          "id": "21382183120983",
+          "schemeId": "0088"
+        },
+        "classifications": [
+          {
+            "id": "09348023",
+            "schemeId": "SRV"
+          }
+        ],
+        "originCountry": "NO"
+      }
+    },
+    {
+      "id": "2",
+      "quantity": "-3",
+      "unitCode": "DAY",
+      "netAmount": -150000,
+      "purchaseOrderLineReference": "123",
+      "price": {
+        "netPrice": "500"
+      },
+      "vat": {
+        "categoryCode": "S",
+        "rate": "25.0"
+      },
+      "item": {
+        "name": "Pine battens",
+        "description": "Returned battens",
+        "standardId": {
+          "id": "21382183120983",
+          "schemeId": "0088"
+        },
+        "classifications": [
+          {
+            "id": "09348023",
+            "schemeId": "SRV"
+          }
+        ],
+        "originCountry": "NO"
+      }
+    }
+  ]
+}

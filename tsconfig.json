@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "customConditions": ["@sloval/source"]
+  },
+  "include": ["packages/*/src", "packages/*/test", "test", "scripts", "vitest.config.ts"]
+}

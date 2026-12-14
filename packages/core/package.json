@@ -1,0 +1,74 @@
+{
+  "name": "@sloval/core",
+  "version": "0.0.0",
+  "description": "Slovenian e-invoices (e-SLOG 2.0, Peppol UBL), UPN QR payment slips, payment references and invoice PDFs, for programs and AI agents",
+  "private": true,
+  "license": "Apache-2.0 AND OFL-1.1",
+  "keywords": [
+    "e-invoice",
+    "einvoicing",
+    "e-slog",
+    "peppol",
+    "ubl",
+    "en16931",
+    "upn-qr",
+    "qr-code",
+    "iban",
+    "slovenia"
+  ],
+  "homepage": "https://github.com/sloval/sloval/tree/main/packages/core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sloval/sloval.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/sloval/sloval/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.16"
+  },
+  "exports": {
+    ".": {
+      "@sloval/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./pdf": {
+      "@sloval/source": "./src/render/pdf.ts",
+      "types": "./dist/render/pdf.d.ts",
+      "default": "./dist/render/pdf.js"
+    }
+  },
+  "files": [
+    "dist",
+    "schema",
+    "fonts",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./pdf": {
+        "types": "./dist/render/pdf.d.ts",
+        "default": "./dist/render/pdf.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true, maxRetries: 3 })\" && tsc -p tsconfig.build.json",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "libxml2-wasm": "^0.7.2",
+    "pdf-lib": "^1.17.1",
+    "zod": "^4.6.7"
+  }
+}

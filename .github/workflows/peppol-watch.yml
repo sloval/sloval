@@ -1,0 +1,29 @@
+name: Release watch
+
+# Peppol publishes new BIS Billing rules about every six months, each mandatory a few months
+# later. This fails, and GitHub sends a notification, when a newer release than the one in
+# docs/sources is out, so the rules and the KoSIT check get updated before it becomes mandatory.
+# It also fails when the KoSIT container's Java image has a newer build, which may carry security
+# fixes the pinned one lacks, and when PISRS lists a new version of ZIERDED, the e-invoicing act,
+# or an implementing regulation or planned change for it.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --experimental-strip-types scripts/peppol-watch.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

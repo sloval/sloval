@@ -1,0 +1,234 @@
+{
+  "number": "TOSL110",
+  "issueDate": "2013-04-10",
+  "typeCode": "380",
+  "currencyCode": "DKK",
+  "vatAccountingCurrencyCode": "EUR",
+  "vatPointDate": "2013-04-10",
+  "vatPointDateCode": "35",
+  "dueDate": "2013-05-10",
+  "buyerReference": "qwerty",
+  "projectReference": "Project345",
+  "contractReference": "2013-05",
+  "purchaseOrderReference": "PO4711",
+  "salesOrderReference": "123",
+  "receivingAdviceReference": "3544",
+  "despatchAdviceReference": "5433",
+  "tenderOrLotReference": "Lot567",
+  "invoicedObjectIdentifier": { "id": "OBJ999", "schemeId": "ATS" },
+  "buyerAccountingReference": "67543",
+  "paymentTerms": "50% prepaid, 50% within one month\nAdditional text line 2\nAdditional text line 3\nAdditional text line 4\nAdditional text line 5",
+  "notes": [
+    { "subjectCode": "GEN", "note": "Ordered through our website" },
+    { "subjectCode": "PMD", "note": "TOSL110" }
+  ],
+  "processControl": {
+    "businessProcessType": "P1",
+    "specificationIdentifier": "urn:cen.eu:en16931:2017"
+  },
+  "precedingInvoices": [{ "number": "TOSL109", "issueDate": "2013-03-10" }],
+  "seller": {
+    "name": "SellerCompany",
+    "tradingName": "SelCo",
+    "identifiers": [{ "id": "5790000434101", "schemeId": "0088" }],
+    "legalRegistrationId": { "id": "NL16356706", "schemeId": "0199" },
+    "vatId": "NL16356706",
+    "taxRegistrationId": "NL16356706",
+    "additionalLegalInfo": "Export",
+    "electronicAddress": { "id": "info@selco.nl", "schemeId": "EM" },
+    "address": {
+      "line1": "Hoofdstraat 4",
+      "line2": "Om de hoek",
+      "line3": "Om de hoek 2",
+      "city": "Grootstad",
+      "postCode": "54321",
+      "countrySubdivision": "Overijssel",
+      "countryCode": "NL"
+    },
+    "contact": { "point": "Anthon Larsen", "telephone": "3198989898", "email": "anthon@selco.nl" }
+  },
+  "buyer": {
+    "name": "BuyerCompany ltd",
+    "tradingName": "Buyco",
+    "identifier": { "id": "5790000436057", "schemeId": "0088" },
+    "legalRegistrationId": { "id": "DK16356607", "schemeId": "0199" },
+    "vatId": "DK16356607",
+    "electronicAddress": { "id": "info@buyercompany.dk", "schemeId": "EM" },
+    "address": {
+      "line1": "Anystreet, Building 1",
+      "line2": "5th floor",
+      "line3": "5th door",
+      "city": "Anytown",
+      "postCode": "101",
+      "countrySubdivision": "Jutland",
+      "countryCode": "DK"
+    },
+    "contact": { "point": "John Hansen", "telephone": "4598989898", "email": "info@buyercompany.dk" }
+  },
+  "payee": {
+    "name": "Dagober Duck",
+    "identifier": { "id": "DK16356608", "schemeId": "0088" },
+    "legalRegistrationId": { "id": "DK16356608", "schemeId": "0199" }
+  },
+  "taxRepresentative": {
+    "name": "Dick Panama",
+    "vatId": "DK16356609",
+    "address": {
+      "line1": "AnyStreet, buliding 1",
+      "line2": "6th floor",
+      "line3": "6th door",
+      "city": "Anytown",
+      "postCode": "101",
+      "countrySubdivision": "Jutland",
+      "countryCode": "DK"
+    }
+  },
+  "delivery": {
+    "partyName": "Logistic service ltd",
+    "locationId": { "id": "579000436068", "schemeId": "0088" },
+    "actualDeliveryDate": "2013-04-15",
+    "address": {
+      "line1": "Delivery street",
+      "line2": "Gate 15",
+      "line3": "Floor 2",
+      "city": "Delivery city",
+      "postCode": "9000",
+      "countrySubdivision": "Jutland",
+      "countryCode": "DK"
+    }
+  },
+  "invoicingPeriod": { "startDate": "2013-03-10", "endDate": "2013-04-10" },
+  "paymentInstructions": {
+    "meansCode": "30",
+    "meansText": "Half prepaid",
+    "remittanceInformation": "Payref1",
+    "creditTransfers": [
+      { "accountId": "DK1212341234123412", "accountName": "SellerCompany", "serviceProviderId": "DNBANOKK" }
+    ],
+    "paymentCard": { "primaryAccountNumber": "510510******5100", "holderName": "John hansen" },
+    "directDebit": { "mandateReference": "123456", "creditorId": "DK5678", "debitedAccountId": "DK1212341234123412" }
+  },
+  "allowances": [
+    {
+      "amount": 15000,
+      "baseAmount": 150000,
+      "percentage": "10",
+      "vatCategoryCode": "S",
+      "vatRate": "25",
+      "reason": "Loyal customer",
+      "reasonCode": "42"
+    }
+  ],
+  "charges": [
+    {
+      "amount": 15000,
+      "baseAmount": 150000,
+      "percentage": "10",
+      "vatCategoryCode": "S",
+      "vatRate": "25",
+      "reason": "Packaging",
+      "reasonCode": "ABL"
+    }
+  ],
+  "totals": {
+    "lineNetTotal": 400000,
+    "allowanceTotal": 15000,
+    "chargeTotal": 15000,
+    "totalWithoutVat": 400000,
+    "vatTotal": 67500,
+    "vatTotalInAccountingCurrency": 62862,
+    "totalWithVat": 467500,
+    "paidAmount": 233750,
+    "roundingAmount": 0,
+    "amountDue": 233750
+  },
+  "vatBreakdown": [
+    { "taxableAmount": 150000, "taxAmount": 37500, "categoryCode": "S", "rate": "25" },
+    { "taxableAmount": 250000, "taxAmount": 30000, "categoryCode": "S", "rate": "12" }
+  ],
+  "lines": [
+    {
+      "id": "1",
+      "note": "first line",
+      "objectIdentifier": { "id": "Object 2", "schemeId": "AVE" },
+      "quantity": "1000",
+      "unitCode": "C62",
+      "netAmount": 100000,
+      "purchaseOrderLineReference": "1",
+      "buyerAccountingReference": "ACC7654",
+      "period": { "startDate": "2013-03-10", "endDate": "2013-04-10" },
+      "allowances": [
+        { "amount": 10000, "baseAmount": 100000, "percentage": "10", "reason": "Loyal customer", "reasonCode": "95" }
+      ],
+      "charges": [
+        { "amount": 10000, "baseAmount": 100000, "percentage": "10", "reason": "Packaging", "reasonCode": "ABL" }
+      ],
+      "price": {
+        "netPrice": "1.0000",
+        "discount": "0.1000",
+        "grossPrice": "1.1000",
+        "baseQuantity": "1",
+        "baseQuantityUnitCode": "C62"
+      },
+      "vat": { "categoryCode": "S", "rate": "25" },
+      "item": {
+        "name": "Printing paper",
+        "description": "printing paper, 2mm",
+        "sellerId": "JB007",
+        "buyerId": "BUY123",
+        "standardId": { "id": "1234567890128", "schemeId": "0160" },
+        "classifications": [{ "id": "123444321", "schemeId": "ZZZ" }],
+        "originCountry": "NL",
+        "attributes": [{ "name": "Thickness", "value": "2 mm" }]
+      },
+      "si": { "netAmountWithVat": 125000, "vatTaxableAmount": 100000, "vatAmount": 25000 }
+    },
+    {
+      "id": "2",
+      "note": "Second line",
+      "objectIdentifier": { "id": "Object 2", "schemeId": "AVE" },
+      "quantity": "100",
+      "unitCode": "C62",
+      "netAmount": 50000,
+      "purchaseOrderLineReference": "2",
+      "buyerAccountingReference": "ACC7654",
+      "period": { "startDate": "2013-03-10", "endDate": "2013-04-10" },
+      "price": { "netPrice": "5.0000" },
+      "vat": { "categoryCode": "S", "rate": "25" },
+      "item": {
+        "name": "Parker Pen",
+        "description": "Perker Pen, Black, model Sansa",
+        "sellerId": "JB008",
+        "originCountry": "NL"
+      },
+      "si": { "netAmountWithVat": 62500, "vatTaxableAmount": 50000, "vatAmount": 12500 }
+    },
+    {
+      "id": "3",
+      "quantity": "500",
+      "unitCode": "C62",
+      "netAmount": 250000,
+      "price": { "netPrice": "5.0000" },
+      "vat": { "categoryCode": "S", "rate": "12" },
+      "item": { "name": "American Cookies", "sellerId": "JB009" },
+      "si": { "netAmountWithVat": 280000, "vatTaxableAmount": 250000, "vatAmount": 30000 }
+    }
+  ],
+  "si": {
+    "routing": {
+      "buyerIban": "DK1212341234123412",
+      "buyerAccountHolder": "BuyerCompany ltd",
+      "buyerBic": "DNBANOKK",
+      "buyerTaxNumber": "DK16356607"
+    },
+    "fiscalVerification": {
+      "issuedAt": "2013-04-10T15:03:50",
+      "operatorMark": "PRODAJALEC1",
+      "eor": "56dcaf93-933a-497d-b864-0ba1e8f4fa23",
+      "zoi": "8402f0a963e37b2258e034fc8ae7ffc1",
+      "codeMark": "279042272585972554922067893753871413584876543211601021503002"
+    },
+    "paymentAutomation": { "paymentMethod": "0", "paymentPurpose": "OTHR" },
+    "article76a": [{ "taxableAmount": 250000, "taxAmount": 30000, "rate": "12" }]
+  }
+}

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CreditNote xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+	<cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+	<cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+	<cbc:ID>HB-0117</cbc:ID>
+	<cbc:IssueDate>2017-11-13</cbc:IssueDate>
+	<cbc:CreditNoteTypeCode>381</cbc:CreditNoteTypeCode>
+	<cbc:Note>Our warehouse is closed between Christmas and New Year.</cbc:Note>
+	<cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+	<cbc:AccountingCost>4100:220:7781</cbc:AccountingCost>
+	<cbc:BuyerReference>FJ-4471</cbc:BuyerReference>
+	<cac:BillingReference>
+		<cac:InvoiceDocumentReference>
+			<cbc:ID>HB-0101</cbc:ID>
+		</cac:InvoiceDocumentReference>
+	</cac:BillingReference>
+	<cac:AccountingSupplierParty>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0088">9482348239847239874</cbc:EndpointID>
+			<cac:PartyIdentification>
+				<cbc:ID>99887766</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyName>
+				<cbc:Name>Hollin Brook</cbc:Name>
+			</cac:PartyName>
+			<cac:PostalAddress>
+				<cbc:StreetName>12 Mill Lane</cbc:StreetName>
+				<cbc:AdditionalStreetName>PO Box 47</cbc:AdditionalStreetName>
+				<cbc:CityName>Leeds</cbc:CityName>
+				<cbc:PostalZone>LS1 4AB</cbc:PostalZone>
+				<cac:Country>
+					<cbc:IdentificationCode>GB</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>GB1232434</cbc:CompanyID>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Hollin Brook Supplies Ltd</cbc:RegistrationName>
+				<cbc:CompanyID>GB983294</cbc:CompanyID>
+			</cac:PartyLegalEntity>
+		</cac:Party>
+	</cac:AccountingSupplierParty>
+	<cac:AccountingCustomerParty>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0002">FR23342</cbc:EndpointID>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="0002">FR23342</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyName>
+				<cbc:Name>Norrväg</cbc:Name>
+			</cac:PartyName>
+			<cac:PostalAddress>
+				<cbc:StreetName>Storgatan 9</cbc:StreetName>
+				<cbc:AdditionalStreetName>Box 315</cbc:AdditionalStreetName>
+				<cbc:CityName>Uppsala</cbc:CityName>
+				<cbc:PostalZone>753 20</cbc:PostalZone>
+				<cac:Country>
+					<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>SE4598375937</cbc:CompanyID>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Norrväg Logistik AB</cbc:RegistrationName>
+				<cbc:CompanyID schemeID="0183">39937423947</cbc:CompanyID>
+			</cac:PartyLegalEntity>
+			<cac:Contact>
+				<cbc:Name>Maja Lind</cbc:Name>
+				<cbc:Telephone>018 445 566</cbc:Telephone>
+				<cbc:ElectronicMail>invoices@norrvag.example</cbc:ElectronicMail>
+			</cac:Contact>
+		</cac:Party>
+	</cac:AccountingCustomerParty>
+	<cac:Delivery>
+		<cbc:ActualDeliveryDate>2017-11-01</cbc:ActualDeliveryDate>
+		<cac:DeliveryLocation>
+			<cbc:ID schemeID="0088">9483759475923478</cbc:ID>
+			<cac:Address>
+				<cbc:StreetName>Hamngatan 4</cbc:StreetName>
+				<cbc:AdditionalStreetName>Hall C</cbc:AdditionalStreetName>
+				<cbc:CityName>Uppsala</cbc:CityName>
+				<cbc:PostalZone>753 30</cbc:PostalZone>
+				<cac:Country>
+					<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:Address>
+		</cac:DeliveryLocation>
+		<cac:DeliveryParty>
+			<cac:PartyName>
+				<cbc:Name>Norrväg Warehouse</cbc:Name>
+			</cac:PartyName>
+		</cac:DeliveryParty>
+	</cac:Delivery>
+	<cac:PaymentMeans>
+		<cbc:PaymentMeansCode name="Bank transfer">30</cbc:PaymentMeansCode>
+		<cbc:PaymentID>HB-0117</cbc:PaymentID>
+		<cac:PayeeFinancialAccount>
+			<cbc:ID>HB-ACCOUNT-0042</cbc:ID>
+			<cbc:Name>Hollin Brook Supplies</cbc:Name>
+			<cac:FinancialInstitutionBranch>
+				<cbc:ID>HOLLGB2L</cbc:ID>
+			</cac:FinancialInstitutionBranch>
+		</cac:PayeeFinancialAccount>
+	</cac:PaymentMeans>
+	<cac:PaymentTerms>
+		<cbc:Note>Pay within 10 days for a 2% discount</cbc:Note>
+	</cac:PaymentTerms>
+	<cac:AllowanceCharge>
+		<cbc:ChargeIndicator>true</cbc:ChargeIndicator>
+		<cbc:AllowanceChargeReason>Freight insurance</cbc:AllowanceChargeReason>
+		<cbc:Amount currencyID="EUR">25.00</cbc:Amount>
+		<cac:TaxCategory>
+			<cbc:ID>S</cbc:ID>
+			<cbc:Percent>25.0</cbc:Percent>
+			<cac:TaxScheme>
+				<cbc:ID>VAT</cbc:ID>
+			</cac:TaxScheme>
+		</cac:TaxCategory>
+	</cac:AllowanceCharge>
+	<cac:TaxTotal>
+		<cbc:TaxAmount currencyID="EUR">331.25</cbc:TaxAmount>
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="EUR">1325.00</cbc:TaxableAmount>
+			<cbc:TaxAmount currencyID="EUR">331.25</cbc:TaxAmount>
+			<cac:TaxCategory>
+				<cbc:ID>S</cbc:ID>
+				<cbc:Percent>25.0</cbc:Percent>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+	</cac:TaxTotal>
+	<cac:LegalMonetaryTotal>
+		<cbc:LineExtensionAmount currencyID="EUR">1300.00</cbc:LineExtensionAmount>
+		<cbc:TaxExclusiveAmount currencyID="EUR">1325.00</cbc:TaxExclusiveAmount>
+		<cbc:TaxInclusiveAmount currencyID="EUR">1656.25</cbc:TaxInclusiveAmount>
+		<cbc:ChargeTotalAmount currencyID="EUR">25.00</cbc:ChargeTotalAmount>
+		<cbc:PayableAmount currencyID="EUR">1656.25</cbc:PayableAmount>
+	</cac:LegalMonetaryTotal>
+	<cac:CreditNoteLine>
+		<cbc:ID>1</cbc:ID>
+		<cbc:CreditedQuantity unitCode="DAY">7</cbc:CreditedQuantity>
+		<cbc:LineExtensionAmount currencyID="EUR">2800.00</cbc:LineExtensionAmount>
+		<cbc:AccountingCost>Cost centre 12</cbc:AccountingCost>
+		<cac:OrderLineReference>
+			<cbc:LineID>123</cbc:LineID>
+		</cac:OrderLineReference>
+		<cac:Item>
+			<cbc:Description>Kiln-dried oak, 25 mm</cbc:Description>
+			<cbc:Name>Oak planks, 2 m</cbc:Name>
+			<cac:StandardItemIdentification>
+				<cbc:ID schemeID="0088">21382183120983</cbc:ID>
+			</cac:StandardItemIdentification>
+			<cac:OriginCountry>
+				<cbc:IdentificationCode>NO</cbc:IdentificationCode>
+			</cac:OriginCountry>
+			<cac:CommodityClassification>
+				<cbc:ItemClassificationCode listID="SRV">09348023</cbc:ItemClassificationCode>
+			</cac:CommodityClassification>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID>
+				<cbc:Percent>25.0</cbc:Percent>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="EUR">400</cbc:PriceAmount>
+		</cac:Price>
+	</cac:CreditNoteLine>
+	<cac:CreditNoteLine>
+		<cbc:ID>2</cbc:ID>
+		<cbc:CreditedQuantity unitCode="DAY">-3</cbc:CreditedQuantity>
+		<cbc:LineExtensionAmount currencyID="EUR">-1500.00</cbc:LineExtensionAmount>
+		<cac:OrderLineReference>
+			<cbc:LineID>123</cbc:LineID>
+		</cac:OrderLineReference>
+		<cac:Item>
+			<cbc:Description>Returned battens</cbc:Description>
+			<cbc:Name>Pine battens</cbc:Name>
+			<cac:StandardItemIdentification>
+				<cbc:ID schemeID="0088">21382183120983</cbc:ID>
+			</cac:StandardItemIdentification>
+			<cac:OriginCountry>
+				<cbc:IdentificationCode>NO</cbc:IdentificationCode>
+			</cac:OriginCountry>
+			<cac:CommodityClassification>
+				<cbc:ItemClassificationCode listID="SRV">09348023</cbc:ItemClassificationCode>
+			</cac:CommodityClassification>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID>
+				<cbc:Percent>25.0</cbc:Percent>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="EUR">500</cbc:PriceAmount>
+		</cac:Price>
+	</cac:CreditNoteLine>
+</CreditNote>

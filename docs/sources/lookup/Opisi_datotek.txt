@@ -1,0 +1,89 @@
+﻿Seznam davčnih zavezancev - pravne osebe
+----------------------------------------
+Datoteka DURS_zavezanci_FO.txt je v UTF-8 (z vmesnimi presledki) s podatki:
+1. stolpec(0-2):         P       Ni plačnik DDV na podlagi 76. a člena ZDDV-1
+                         O       Posebna ureditev - mednarodni občasni cestni prevoz potnikov
+                         S       Skupina za DDV
+                         Č       Član skupine za DDV
+2. stolpec(2-4):         *       zavezanost za DDV
+3. stolpec(4-12):        davčna številka zavezanca 
+4. stolpec(13-23):       matična številka zavezanca
+5. stolpec(24-34):       datum registracije za DDV
+6. stolpec(35-41):       šifra dejavnosti
+7. stolpec(42-143):      ime zavezanca
+8. stolpec(143-257):     naslov zavezanca
+9. stolpec(257-259):     finančni urad (Op1) 
+10.stolpec(260-268):     identifikacijska številka skupine za DDV
+ 
+Seznam davčnih zavezancev - fizične osebe, ki opravljajo dejavnost 
+------------------------------------------------------------------
+Datoteka DURS_zavezanci_DEJ.txt je v UTF-8 (z vmesnimi presledki) s podatki: 
+1. stolpec(0-8):         davčna številka zavezanca 
+2. stolpec(9-19):        matična številka zavezanca
+3. stolpec(20-26):       šifra dejavnosti
+4. stolpec(27-308):      ime zavezanca
+5. stolpec(308-422):     naslov zavezanca
+6. stolpec(422-424):     finančni urad (Op1) 
+
+ 
+Seznam davčnih zavezancev za DDV - fizične osebe 
+------------------------------------------------
+Datoteka DURS_zavezanci_FO.txt je v UTF-8 (z vmesnimi presledki) s podatki:
+1. stolpec(0-2):         P     Ni plačnik DDV na podlagi 76. a člena ZDDV-1
+                         O     Posebna ureditev - mednarodni občasni cestni prevoz potnikov
+2. stolpec(2-10):        davčna številka zavezanca
+3. stolpec(10-72):       ime in priimek zavezanca 
+4. stolpec(72-182):      naslov zavezanca  
+5. stolpec(184-194):     datum registracije za DDV 
+6. stolpec(195-197):     finančni urad (Op1) 
+
+ 
+Seznam zavezancev, katerim je bila preklicana identifikacija za DDV po uradni dolžnosti po 1. odstavku 80. člena ZDDV-1
+-----------------------------------------------------------------------------------------------------------------------
+Datoteka DURS_preklic_identifikacije DDV_MT.txt je v UTF-8 (z vmesnimi presledki) s podatki:
+1. stolpec(0-8):         davčna številka,
+2. stolpec(9-19):        datum pridobitve identifikacijske številke za DDV,
+3. stolpec(20-30):       datum prenehanja identifikacije za namene DDV,
+4. stolpec(31-131):      naziv zavezanca,
+5. stolpec(131-218):     sedež zavezanca
+
+ 
+Seznam zavezancev, katerim je bila preklicana identifikacija za DDV po uradni dolžnosti po 4. odstavku 80. člena ZDDV-1
+-----------------------------------------------------------------------------------------------------------------------
+Datoteka DURS_preklic_identifikacije DDV_NP.txt je v UTF-8 (z vmesnimi presledki) s podatki:
+1. stolpec(0-8):         davčna številka,
+2. stolpec(9-19):        datum pridobitve identifikacijske številke za DDV,
+3. stolpec(20-30):       datum prenehanja identifikacije za namene DDV,
+4. stolpec(31-131):      naziv,
+5. stolpec(131-221):     sedež 
+
+Evidenca skupin za DDV
+----------------------
+Datoteka DURS_skupine_za_DDV.txt je v UTF-8 (z vmesnimi presledki) s podatki:
+1. stolpec(0-6):         zaporedna številka,
+2. stolpec(6-15):        davčna številka skupine za DDV,
+3. stolpec(15-24):       davčna številka zavezanca,
+4. stolpec(24-305):      naziv skupine/zavezanca,
+5. stolpec(305-420):     sedež skupine/zavezanca,
+6. stolpec(420-430):     datum vstopa,
+7. stolpec(430-442):     datum izstopa, 
+8. stolpec(442-453):     status v skupini
+
+(Op1) 
+Šifrant finančnih uradov:
+02 – PFU
+03 – FU Brežice
+04 – FU Celje
+05 – FU Kočevje
+06 – FU Koper
+07 – FU Kranj
+08 – FU Ljubljana
+09 – FU Maribor
+10 – FU Murska Sobota
+11 – FU Nova Gorica
+12 – FU Novo mesto
+13 – FU Postojna
+14 – FU Ptuj
+15 – FU Hrastnik
+16 – FU Velenje
+21 – FU Dravograd

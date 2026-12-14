@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sl">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Račun OBR 77/2022</title><style>
+@page { size: A4; margin: 15mm 15mm 18mm; }
+* { box-sizing: border-box; }
+html { background: #fff; color: #111; }
+body { margin: 0; font: 9.5pt/1.35 "Noto Sans", "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 180mm; margin: 0 auto; }
+h1 { font-size: 20pt; margin: 0; }
+h2 { font-size: 9.5pt; margin: 0 0 1.5mm; text-transform: uppercase; letter-spacing: 0.04em; color: #555; break-after: avoid; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; margin-bottom: 8mm; }
+header > * { min-width: 0; }
+header > dl { flex: none; }
+.number { overflow-wrap: anywhere; }
+.number { font-size: 12pt; margin: 1mm 0 0; }
+dl { display: grid; grid-template-columns: max-content auto; gap: 0.5mm 4mm; margin: 0; }
+dt { color: #555; }
+dd { margin: 0; white-space: pre-line; }
+td, dd, li, .party p, .notes p { overflow-wrap: anywhere; }
+.parties > *, .summary > *, .payment > *, dl > * { min-width: 0; }
+.parties { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 10mm; margin-bottom: 6mm; }
+.party p { margin: 0; }
+.party .name { font-weight: 700; }
+.party .address { margin-bottom: 1.5mm; }
+section { margin-bottom: 6mm; break-inside: avoid; }
+section.lines { break-inside: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 600; color: #555; border-bottom: 0.4mm solid #111; padding: 1mm 1.5mm; }
+td { vertical-align: top; border-bottom: 0.2mm solid #ccc; padding: 1.2mm 1.5mm; }
+tr { break-inside: avoid; }
+.number-cell { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.details { margin: 0.5mm 0 0; padding: 0; list-style: none; color: #555; font-size: 8.5pt; white-space: pre-line; }
+.summary { display: grid; grid-template-columns: 1fr 75mm; gap: 10mm; }
+.totals td { border: 0; padding: 0.6mm 1.5mm; }
+.totals .strong td { font-weight: 700; font-size: 11pt; border-top: 0.4mm solid #111; padding-top: 1.5mm; }
+.payment { display: flex; justify-content: space-between; gap: 10mm; }
+figure { margin: 0; text-align: center; flex: none; }
+figcaption { font-size: 8pt; color: #555; margin-top: 1mm; }
+.notes p { margin: 0 0 1.5mm; white-space: pre-line; }
+</style></head>
+<body><main class="invoice">
+<header><div><h1>Račun</h1><p class="number">OBR 77/2022</p></div><dl class="dates"><dt>Datum izdaje</dt><dd>3. 1. 2022</dd><dt>Rok plačila</dt><dd>3. 2. 2022</dd><dt>Obdobje</dt><dd>1. 12. 2021 – 31. 12. 2021</dd></dl></header>
+<section class="parties"><div class="party"><h2>Prodajalec</h2><p class="name">BANKA D.O.O.</p><p class="address">BANČNA ULICA 1<br/>1000 LJUBLJANA<br/>SLOVENIJA, SI</p><dl><dt>ID za DDV</dt><dd>SI12345678</dd><dt>Davčna številka</dt><dd>SI12345678</dd><dt>Matična številka</dt><dd>1234567000</dd><dt>Kontakt</dt><dd>IME PRIIMEK</dd><dt>Pravni podatki</dt><dd>Račun pripravil
+IME PRIIMEK</dd></dl></div><div class="party"><h2>Kupec</h2><p class="name">OBČINA</p><p class="address">OBČINSKA CESTA 2<br/>5222 KOBARID<br/>Slovenija, SI</p><dl><dt>ID za DDV</dt><dd>SI87654321</dd><dt>Davčna številka</dt><dd>SI87654321</dd><dt>Matična številka</dt><dd>1231234000</dd></dl></div><div class="party"><h2>Dostava</h2><p class="name">OBČINA</p><p class="address">OBČINSKA CESTA 2<br/>5222 KOBARID<br/>Slovenija, SI</p></div></section>
+<section class="references"><dl><dt>Pogodba</dt><dd>P-505-2020</dd></dl></section>
+<section class="lines"><h2>Postavke</h2><table><thead><tr><th>Št.</th><th>Opis</th><th class="number-cell">Količina</th><th>Enota</th><th class="number-cell">Cena</th><th class="number-cell">DDV</th><th class="number-cell">Znesek</th></tr></thead><tbody><tr><td>0</td><td>Obračun negativnih obresti - december 2021</td><td class="number-cell">1</td><td>kos</td><td class="number-cell">3,4500</td><td class="number-cell">E 0 %</td><td class="number-cell">3,45 EUR</td></tr></tbody></table></section>
+<section class="summary"><div class="vat"><h2>Obračun DDV</h2><table><thead><tr><th>Kategorija</th><th class="number-cell">Stopnja</th><th class="number-cell">Osnova</th><th class="number-cell">DDV</th></tr></thead><tbody><tr><td>E – oproščeno<ul class="details"><li>DDV ni obračunan po 4.c točki 44. člena ZDDV-1.</li></ul></td><td class="number-cell">0 %</td><td class="number-cell">3,45 EUR</td><td class="number-cell">0,00 EUR</td></tr></tbody></table></div><div class="totals"><table><tbody><tr><td>Skupaj postavke</td><td class="number-cell">3,45 EUR</td></tr><tr><td>Skupaj brez DDV</td><td class="number-cell">3,45 EUR</td></tr><tr><td>DDV</td><td class="number-cell">0,00 EUR</td></tr><tr><td>Skupaj z DDV</td><td class="number-cell">3,45 EUR</td></tr><tr class="strong"><td>Za plačilo</td><td class="number-cell">3,45 EUR</td></tr></tbody></table></div></section>
+<section class="payment"><div><h2>Plačilo</h2><dl><dt>Način plačila</dt><dd>Nakazilo</dd><dt>Številka bančnega računa</dt><dd>SI56010100100100100</dd><dt>BIC</dt><dd>BSLJSI2XXXX</dd><dt>Sklic</dt><dd>SI99</dd><dt>Rok plačila</dt><dd>3. 2. 2022</dd><dt>Za plačilo</dt><dd>3,45 EUR</dd></dl></div></section>
+<section class="notes"><h2>Opombe</h2><p>Račun št. OBR 77/2022</p><p>Račun</p><p>Pogodba</p></section>
+</main></body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "vatNumber": "SI74126261",
+  "testService": false,
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number",
+  "request": {
+    "countryCode": "SI",
+    "vatNumber": "74126261"
+  },
+  "status": 200,
+  "body": {
+    "countryCode": "SI",
+    "vatNumber": "74126261",
+    "requestDate": "2026-12-05T09:00:00.000Z",
+    "valid": true,
+    "requestIdentifier": "",
+    "name": "VAT group / DDV skupina",
+    "address": " ",
+    "traderName": "---",
+    "traderStreet": "---",
+    "traderPostalCode": "---",
+    "traderCity": "---",
+    "traderCompanyType": "---",
+    "traderNameMatch": "NOT_PROCESSED",
+    "traderStreetMatch": "NOT_PROCESSED",
+    "traderPostalCodeMatch": "NOT_PROCESSED",
+    "traderCityMatch": "NOT_PROCESSED",
+    "traderCompanyTypeMatch": "NOT_PROCESSED"
+  }
+}

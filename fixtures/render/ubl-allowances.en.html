@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Invoice HB-0142</title><style>
+@page { size: A4; margin: 15mm 15mm 18mm; }
+* { box-sizing: border-box; }
+html { background: #fff; color: #111; }
+body { margin: 0; font: 9.5pt/1.35 "Noto Sans", "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 180mm; margin: 0 auto; }
+h1 { font-size: 20pt; margin: 0; }
+h2 { font-size: 9.5pt; margin: 0 0 1.5mm; text-transform: uppercase; letter-spacing: 0.04em; color: #555; break-after: avoid; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; margin-bottom: 8mm; }
+header > * { min-width: 0; }
+header > dl { flex: none; }
+.number { overflow-wrap: anywhere; }
+.number { font-size: 12pt; margin: 1mm 0 0; }
+dl { display: grid; grid-template-columns: max-content auto; gap: 0.5mm 4mm; margin: 0; }
+dt { color: #555; }
+dd { margin: 0; white-space: pre-line; }
+td, dd, li, .party p, .notes p { overflow-wrap: anywhere; }
+.parties > *, .summary > *, .payment > *, dl > * { min-width: 0; }
+.parties { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 10mm; margin-bottom: 6mm; }
+.party p { margin: 0; }
+.party .name { font-weight: 700; }
+.party .address { margin-bottom: 1.5mm; }
+section { margin-bottom: 6mm; break-inside: avoid; }
+section.lines { break-inside: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 600; color: #555; border-bottom: 0.4mm solid #111; padding: 1mm 1.5mm; }
+td { vertical-align: top; border-bottom: 0.2mm solid #ccc; padding: 1.2mm 1.5mm; }
+tr { break-inside: avoid; }
+.number-cell { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.details { margin: 0.5mm 0 0; padding: 0; list-style: none; color: #555; font-size: 8.5pt; white-space: pre-line; }
+.summary { display: grid; grid-template-columns: 1fr 75mm; gap: 10mm; }
+.totals td { border: 0; padding: 0.6mm 1.5mm; }
+.totals .strong td { font-weight: 700; font-size: 11pt; border-top: 0.4mm solid #111; padding-top: 1.5mm; }
+.payment { display: flex; justify-content: space-between; gap: 10mm; }
+figure { margin: 0; text-align: center; flex: none; }
+figcaption { font-size: 8pt; color: #555; margin-top: 1mm; }
+.notes p { margin: 0 0 1.5mm; white-space: pre-line; }
+</style></head>
+<body><main class="invoice">
+<header><div><h1>Invoice</h1><p class="number">HB-0142</p></div><dl class="dates"><dt>Issue date</dt><dd>13 Nov 2017</dd><dt>Due date</dt><dd>1 Dec 2017</dd><dt>Delivery date</dt><dd>1 Nov 2017</dd><dt>Period</dt><dd>1 Dec 2017 – 31 Dec 2017</dd><dt>VAT point date</dt><dd>1 Dec 2017</dd></dl></header>
+<section class="parties"><div class="party"><h2>Seller</h2><p class="name">Hollin Brook Supplies Ltd</p><p class="address">12 Mill Lane<br/>PO Box 47<br/>LS1 4AB Leeds<br/>GB</p><dl><dt>Trading name</dt><dd>Hollin Brook</dd><dt>VAT ID</dt><dd>GB1232434</dd><dt>Registration number</dt><dd>GB983294</dd><dt>Identifier</dt><dd>99887766</dd><dt>Electronic address</dt><dd>0088:7300010000001</dd><dt>Legal information</dt><dd>Registered in England and Wales</dd></dl></div><div class="party"><h2>Buyer</h2><p class="name">Norrväg Logistik AB</p><p class="address">Storgatan 9<br/>Box 315<br/>753 20 Uppsala<br/>Uppland, SE</p><dl><dt>Trading name</dt><dd>Norrväg</dd><dt>VAT ID</dt><dd>SE4598375937</dd><dt>Registration number</dt><dd>39937423947</dd><dt>Identifier</dt><dd>4598375937 (0002)</dd><dt>Electronic address</dt><dd>0002:4598375937</dd><dt>Contact</dt><dd>Maja Lind</dd><dt>Telephone</dt><dd>018 445 566</dd><dt>Email</dt><dd>invoices@norrvag.example</dd></dl></div><div class="party"><h2>Deliver to</h2><p class="name">Norrväg Warehouse</p><p class="address">Hamngatan 4<br/>Hall C<br/>Dock 3<br/>753 30 Uppsala<br/>Uppland, SE</p><dl><dt>Identifier</dt><dd>7300010000001 (0088)</dd></dl></div></section>
+<section class="references"><dl><dt>Buyer reference</dt><dd>FJ-4471</dd><dt>Contract</dt><dd>Framework agreement 7</dd><dt>Invoiced object</dt><dd>OBJ-2210 (ABT)</dd><dt>Buyer accounting reference</dt><dd>4100:220:7781</dd><dt>Supporting document</dt><dd>SPEC-88 (Delivery specification)</dd></dl></section>
+<section class="lines"><h2>Lines</h2><table><thead><tr><th>No.</th><th>Description</th><th class="number-cell">Quantity</th><th>Unit</th><th class="number-cell">Price</th><th class="number-cell">VAT</th><th class="number-cell">Amount</th></tr></thead><tbody><tr><td>1</td><td>Oak planks, 2 m<ul class="details"><li>Kiln-dried oak, 25 mm</li><li>Delivered in two parts</li><li>Item code: HB-1077</li><li>Country of origin: NO</li><li>Classification: 09348023 (SRV)</li><li>Buyer accounting reference: Cost centre 12</li><li>Gross price: 450.00</li><li>Price discount: 40.00</li><li>Allowance (Volume discount): -101.00 EUR</li><li>Charge (Cleaning of containers): 1.00 EUR</li></ul></td><td class="number-cell">10</td><td>pc</td><td class="number-cell">410.00</td><td class="number-cell">25.0%</td><td class="number-cell">4,000.00 EUR</td></tr><tr><td>2</td><td>Oak planks, 2 m<ul class="details"><li>Kiln-dried oak, 25 mm</li><li>Delivered in two parts</li><li>Item code: HB-1077</li><li>Classification: 86776 (SRV)</li><li>Order line: 124</li><li>Buyer accounting reference: Cost centre 12</li><li>Period: 1 Dec 2017 – 5 Dec 2017</li><li>Finish: Oiled</li></ul></td><td class="number-cell">10</td><td>pc</td><td class="number-cell">200.00 per 2 pc</td><td class="number-cell">E 0.0%</td><td class="number-cell">1,000.00 EUR</td></tr><tr><td>3</td><td>Oak planks, 2 m<ul class="details"><li>Kiln-dried oak, 25 mm</li><li>Delivered in two parts</li><li>Item code: HB-1077</li><li>Classification: 86776 (SRV)</li><li>Order line: 124</li><li>Buyer accounting reference: Cost centre 12</li><li>Period: 1 Dec 2017 – 5 Dec 2017</li><li>Finish: Oiled</li><li>Allowance (Volume discount): -101.00 EUR</li><li>Charge (Handling): 1.00 EUR</li></ul></td><td class="number-cell">10</td><td>pc</td><td class="number-cell">100.00</td><td class="number-cell">25.0%</td><td class="number-cell">900.00 EUR</td></tr></tbody></table></section>
+<section class="summary"><div class="vat"><h2>VAT breakdown</h2><table><thead><tr><th>Category</th><th class="number-cell">Rate</th><th class="number-cell">Taxable amount</th><th class="number-cell">VAT</th></tr></thead><tbody><tr><td>S – standard rate</td><td class="number-cell">25%</td><td class="number-cell">4,900.00 EUR</td><td class="number-cell">1,225.00 EUR</td></tr><tr><td>E – exempt<ul class="details"><li>Exempt financial service</li></ul></td><td class="number-cell">0%</td><td class="number-cell">1,000.00 EUR</td><td class="number-cell">0.00 EUR</td></tr></tbody></table></div><div class="totals"><table><tbody><tr><td>Lines total</td><td class="number-cell">5,900.00 EUR</td></tr><tr><td>Allowance (Volume discount; VAT 25%)</td><td class="number-cell">-200.00 EUR</td></tr><tr><td>Charge (Cleaning of containers; VAT 25%)</td><td class="number-cell">200.00 EUR</td></tr><tr><td>Total without VAT</td><td class="number-cell">5,900.00 EUR</td></tr><tr><td>VAT</td><td class="number-cell">1,225.00 EUR</td></tr><tr><td>Total with VAT</td><td class="number-cell">7,125.00 EUR</td></tr><tr><td>Paid</td><td class="number-cell">1,000.00 EUR</td></tr><tr class="strong"><td>Amount due</td><td class="number-cell">6,125.00 EUR</td></tr><tr><td>VAT in the accounting currency</td><td class="number-cell">9,324.00 SEK</td></tr></tbody></table></div></section>
+<section class="payment"><div><h2>Payment</h2><dl><dt>Payment means</dt><dd>Bank transfer</dd><dt>Account number</dt><dd>HB-ACCOUNT-0042</dd><dt>Account name</dt><dd>Hollin Brook Supplies</dd><dt>BIC</dt><dd>HOLLGB2L</dd><dt>Reference</dt><dd>HB-0142</dd><dt>Due date</dt><dd>1 Dec 2017</dd><dt>Amount due</dt><dd>6,125.00 EUR</dd><dt>Payment terms</dt><dd>Pay within 10 days for a 2% discount</dd></dl></div></section>
+<section class="notes"><h2>Notes</h2><p>Our warehouse is closed between Christmas and New Year.</p></section>
+</main></body>
+</html>

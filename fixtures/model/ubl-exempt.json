@@ -1,0 +1,94 @@
+{
+  "number": "BF-0014",
+  "issueDate": "2018-08-30",
+  "typeCode": "380",
+  "currencyCode": "GBP",
+  "buyerReference": "HV-0042",
+  "paymentTerms": "Pay within 30 days",
+  "processControl": {
+    "businessProcessType": "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0",
+    "specificationIdentifier": "urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0"
+  },
+  "seller": {
+    "name": "Bramble & Finch Ltd",
+    "identifiers": [
+      {
+        "id": "7300010000001"
+      }
+    ],
+    "vatId": "GB928741974",
+    "electronicAddress": {
+      "id": "7300010000001",
+      "schemeId": "0088"
+    },
+    "address": {
+      "line1": "3 Station Road, Unit 4",
+      "city": "York",
+      "postCode": "YO1 6AA",
+      "countryCode": "GB"
+    }
+  },
+  "buyer": {
+    "name": "Havnely ApS",
+    "electronicAddress": {
+      "id": "DK12345678",
+      "schemeId": "0184"
+    },
+    "address": {
+      "line1": "Strandvej 8",
+      "line2": "Side entrance",
+      "city": "Aarhus",
+      "postCode": "8000",
+      "countrySubdivision": "Midtjylland",
+      "countryCode": "DK"
+    }
+  },
+  "paymentInstructions": {
+    "meansCode": "30",
+    "creditTransfers": [
+      {
+        "accountId": "BF-ACCOUNT-7781",
+        "serviceProviderId": "BFINGB2L"
+      }
+    ]
+  },
+  "totals": {
+    "lineNetTotal": 120000,
+    "totalWithoutVat": 120000,
+    "vatTotal": 0,
+    "totalWithVat": 120000,
+    "amountDue": 120000
+  },
+  "vatBreakdown": [
+    {
+      "taxableAmount": 120000,
+      "taxAmount": 0,
+      "categoryCode": "E",
+      "rate": "0",
+      "exemptionReasonCode": "VATEX-EU-F"
+    }
+  ],
+  "lines": [
+    {
+      "id": "1",
+      "quantity": "10",
+      "unitCode": "EA",
+      "netAmount": 120000,
+      "purchaseOrderLineReference": "1",
+      "price": {
+        "netPrice": "120.00"
+      },
+      "vat": {
+        "categoryCode": "E",
+        "rate": "0"
+      },
+      "item": {
+        "name": "Reference handbook",
+        "standardId": {
+          "id": "192387129837129873",
+          "schemeId": "0160"
+        }
+      }
+    }
+  ]
+}

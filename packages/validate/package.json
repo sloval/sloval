@@ -1,0 +1,61 @@
+{
+  "name": "@sloval/validate",
+  "version": "0.0.0",
+  "description": "Validates e-SLOG 2.0 and Peppol UBL invoices against the XSDs, the EN 16931 rules and Slovenian checks, in English and Slovene",
+  "private": true,
+  "license": "Apache-2.0",
+  "keywords": [
+    "e-invoice",
+    "einvoicing",
+    "validation",
+    "e-slog",
+    "peppol",
+    "ubl",
+    "en16931",
+    "kosit",
+    "slovenia"
+  ],
+  "homepage": "https://github.com/sloval/sloval/tree/main/packages/validate#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sloval/sloval.git",
+    "directory": "packages/validate"
+  },
+  "bugs": {
+    "url": "https://github.com/sloval/sloval/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.16"
+  },
+  "exports": {
+    ".": {
+      "@sloval/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true, maxRetries: 3 })\" && tsc -p tsconfig.build.json",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@sloval/core": "workspace:*",
+    "@sloval/en16931-data": "workspace:*",
+    "libxml2-wasm": "^0.7.2"
+  }
+}

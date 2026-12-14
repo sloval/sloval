@@ -1,0 +1,63 @@
+sloval
+Copyright 2026 Jure Sršen
+
+sloval's own code is licensed under the Apache License, Version 2.0 (LICENSE), except
+packages/en16931-data, which is under the EUPL 1.2 (below).
+
+Material from other sources keeps its own terms; the licence of sloval's own code doesn't apply to
+it. docs/SOURCES.md lists each source in docs/sources/ with where it came from and its licence, and
+fixtures/README.md says where each fixture comes from. This notice names the source of the e-SLOG
+material, of the payment standards, of the EN 16931 rules and of the XAdES schemas.
+
+e-SLOG 2.0
+
+  Source: e-SLOG 2.0, Gospodarska zbornica Slovenije (GZS), https://www.epos.si/eslog
+  Guidance: Nacionalni forum za e-račun, FURS and UJP, published at https://www.epos.si
+
+e-SLOG is a trademark of Gospodarska zbornica Slovenije. The e-SLOG material in this repository is:
+
+- docs/sources/eslog-2-0/: files of the e-SLOG 2.0 Elektronski račun package (August 2019),
+  unchanged: the schema, the samples, the mapping to EN 16931 and the two manuals. Its
+  xmldsig-core-schema.xsd keeps its own copyright notice (The Internet Society and W3C) in the file.
+- docs/sources/eslog-2-0-guidance/: two guides and seven example invoices by the Nacionalni forum
+  za e-račun, FURS and UJP, as published at epos.si.
+- fixtures/: the e-SLOG sample and the seven VAT-code examples in other forms, transcribed or read
+  into sloval's invoice model, written again and rendered (fixtures/README.md names each file).
+- copies in packages/core and packages/validate, named in the NOTICE file of each.
+
+The manuals' notice says the e-SLOG material is free of charge to use for electronic business, and
+that the content of the schemas may not be changed. On 18 November 2026, epos.si wrote that the
+schemas and examples may be published with their source named, and that published documentation
+must name its source.
+
+ZBS's payment standards
+
+  Source: Združenje bank Slovenije (ZBS), https://www.zbs-giz.si
+
+sloval follows ZBS's UPN QR standard (v1.1), its instructions for programmers on registered issuers'
+UPN QR slips (December 2022) and its rules for payment references (v1.4, November 2023): the fields
+and their limits, the reference models and check digits, the worked examples in the tests and
+fixtures, and the codes on ZBS's list of purpose codes (7 August 2019). ZBS allows its standards'
+content in software with the source named. Such use doesn't mean that ZBS approves, endorses or
+certifies sloval. The documents aren't in this repository; docs/SOURCES.md links to them.
+
+EN 16931 rules
+
+  Source: EN 16931 validation artefacts, Schematron for UBL, CEN/TC 434,
+  https://github.com/ConnectingEurope/eInvoicing-EN16931
+  Licence: European Union Public Licence (EUPL) v. 1.2
+
+The Schematron is in docs/sources/peppol-bis-3/, in the copy Peppol BIS Billing publishes; the rest
+of that release isn't in this repository. Its rules' IDs, severities and texts, and its code lists,
+are extracted into packages/en16931-data, which is under the EUPL 1.2 with the licence's text
+(LICENSE) and its own NOTICE. The recordings of KoSIT's daemon (fixtures/kosit-daemon/) and some test
+files quote the rules' texts as KoSIT reports them.
+
+XAdES schemas
+
+  Source: XAdES schemas of ETSI EN 319 132-1 V1.3.1, https://forge.etsi.org/rep/esi/x19_13201_xades
+  Copyright 2024 ETSI. Licence: BSD-3-Clause (docs/sources/etsi-xades/LICENSE)
+
+docs/sources/etsi-xades/ holds them unchanged with their licence. packages/validate carries them in
+place of the UBL release's copies of ETSI TS 101 903's XAdES schemas, with only their imports'
+locations changed, and its NOTICE reproduces the licence.

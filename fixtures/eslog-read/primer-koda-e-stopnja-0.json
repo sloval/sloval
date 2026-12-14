@@ -1,0 +1,203 @@
+{
+  "issues": [
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/S_FTX[3]/D_4453",
+      "value": "CRT"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/S_FTX[6]/D_4453",
+      "value": "TYP"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/S_FTX[7]/D_4453",
+      "value": "REF"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/S_FII/D_3035",
+      "value": "BB"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/S_FII/C_C078/D_3194",
+      "value": "SI56012000012000000"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[1]/S_RFF/C_C506/D_1153",
+      "value": "VA"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[1]/S_RFF/C_C506/D_1154",
+      "value": "SI87654321"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[2]/S_RFF/C_C506/D_1153",
+      "value": "AHP"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[2]/S_RFF/C_C506/D_1154",
+      "value": "SI87654321"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[3]/S_RFF/C_C506/D_1153",
+      "value": "0199"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[3]/S_RFF/C_C506/D_1154",
+      "value": "1231234000"
+    }
+  ],
+  "invoice": {
+    "number": "OBR 77/2022",
+    "issueDate": "2022-01-03",
+    "typeCode": "380",
+    "currencyCode": "EUR",
+    "dueDate": "2022-02-03",
+    "contractReference": "P-505-2020",
+    "notes": [
+      {
+        "subjectCode": "PMD",
+        "note": "Račun št. OBR 77/2022"
+      },
+      {
+        "subjectCode": "GEN",
+        "note": "Račun"
+      },
+      {
+        "subjectCode": "GEN",
+        "note": "Pogodba"
+      }
+    ],
+    "processControl": {
+      "specificationIdentifier": "urn:cen.eu:en16931:2017"
+    },
+    "seller": {
+      "name": "BANKA D.O.O.",
+      "legalRegistrationId": {
+        "id": "1234567000",
+        "schemeId": "0199"
+      },
+      "vatId": "SI12345678",
+      "taxRegistrationId": "SI12345678",
+      "additionalLegalInfo": "Račun pripravil\nIME PRIIMEK",
+      "address": {
+        "line1": "BANČNA ULICA 1",
+        "city": "LJUBLJANA",
+        "postCode": "1000",
+        "countrySubdivision": "SLOVENIJA",
+        "countryCode": "SI"
+      },
+      "contact": {
+        "point": "IME PRIIMEK"
+      }
+    },
+    "buyer": {
+      "name": "OBČINA",
+      "legalRegistrationId": {
+        "id": "1231234000",
+        "schemeId": "0199"
+      },
+      "vatId": "SI87654321",
+      "address": {
+        "line1": "OBČINSKA CESTA 2",
+        "city": "KOBARID",
+        "postCode": "5222",
+        "countrySubdivision": "Slovenija",
+        "countryCode": "SI"
+      }
+    },
+    "delivery": {
+      "partyName": "OBČINA",
+      "address": {
+        "line1": "OBČINSKA CESTA 2",
+        "city": "KOBARID",
+        "postCode": "5222",
+        "countrySubdivision": "Slovenija",
+        "countryCode": "SI"
+      }
+    },
+    "invoicingPeriod": {
+      "startDate": "2021-12-01",
+      "endDate": "2021-12-31"
+    },
+    "paymentInstructions": {
+      "meansCode": "30",
+      "remittanceInformation": "SI99",
+      "creditTransfers": [
+        {
+          "accountId": "SI56010100100100100",
+          "serviceProviderId": "BSLJSI2XXXX"
+        }
+      ]
+    },
+    "totals": {
+      "lineNetTotal": 345,
+      "totalWithoutVat": 345,
+      "vatTotal": 0,
+      "totalWithVat": 345,
+      "amountDue": 345
+    },
+    "vatBreakdown": [
+      {
+        "taxableAmount": 345,
+        "taxAmount": 0,
+        "categoryCode": "E",
+        "rate": "0",
+        "exemptionReason": "DDV ni obračunan po 4.c točki 44. člena ZDDV-1."
+      }
+    ],
+    "lines": [
+      {
+        "id": "0",
+        "quantity": "1",
+        "unitCode": "C62",
+        "netAmount": 345,
+        "price": {
+          "netPrice": "3.4500",
+          "grossPrice": "3.4500"
+        },
+        "vat": {
+          "categoryCode": "E",
+          "rate": "0"
+        },
+        "item": {
+          "name": "Obračun negativnih obresti - december 2021"
+        },
+        "si": {
+          "vatTaxableAmount": 345
+        }
+      }
+    ],
+    "si": {
+      "routing": {
+        "buyerIban": "SI56012000012000000",
+        "buyerBic": "BSLJSI2XXXX",
+        "buyerTaxNumber": "SI87654321"
+      },
+      "paymentAutomation": {
+        "paymentMethod": "1",
+        "paymentPurpose": "OTHR"
+      }
+    }
+  }
+}

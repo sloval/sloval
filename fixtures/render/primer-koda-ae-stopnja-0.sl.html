@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sl">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Račun 20/2022</title><style>
+@page { size: A4; margin: 15mm 15mm 18mm; }
+* { box-sizing: border-box; }
+html { background: #fff; color: #111; }
+body { margin: 0; font: 9.5pt/1.35 "Noto Sans", "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 180mm; margin: 0 auto; }
+h1 { font-size: 20pt; margin: 0; }
+h2 { font-size: 9.5pt; margin: 0 0 1.5mm; text-transform: uppercase; letter-spacing: 0.04em; color: #555; break-after: avoid; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; margin-bottom: 8mm; }
+header > * { min-width: 0; }
+header > dl { flex: none; }
+.number { overflow-wrap: anywhere; }
+.number { font-size: 12pt; margin: 1mm 0 0; }
+dl { display: grid; grid-template-columns: max-content auto; gap: 0.5mm 4mm; margin: 0; }
+dt { color: #555; }
+dd { margin: 0; white-space: pre-line; }
+td, dd, li, .party p, .notes p { overflow-wrap: anywhere; }
+.parties > *, .summary > *, .payment > *, dl > * { min-width: 0; }
+.parties { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 10mm; margin-bottom: 6mm; }
+.party p { margin: 0; }
+.party .name { font-weight: 700; }
+.party .address { margin-bottom: 1.5mm; }
+section { margin-bottom: 6mm; break-inside: avoid; }
+section.lines { break-inside: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 600; color: #555; border-bottom: 0.4mm solid #111; padding: 1mm 1.5mm; }
+td { vertical-align: top; border-bottom: 0.2mm solid #ccc; padding: 1.2mm 1.5mm; }
+tr { break-inside: avoid; }
+.number-cell { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.details { margin: 0.5mm 0 0; padding: 0; list-style: none; color: #555; font-size: 8.5pt; white-space: pre-line; }
+.summary { display: grid; grid-template-columns: 1fr 75mm; gap: 10mm; }
+.totals td { border: 0; padding: 0.6mm 1.5mm; }
+.totals .strong td { font-weight: 700; font-size: 11pt; border-top: 0.4mm solid #111; padding-top: 1.5mm; }
+.payment { display: flex; justify-content: space-between; gap: 10mm; }
+figure { margin: 0; text-align: center; flex: none; }
+figcaption { font-size: 8pt; color: #555; margin-top: 1mm; }
+.notes p { margin: 0 0 1.5mm; white-space: pre-line; }
+</style></head>
+<body><main class="invoice">
+<header><div><h1>Račun</h1><p class="number">20/2022</p></div><dl class="dates"><dt>Datum izdaje</dt><dd>17. 1. 2022</dd><dt>Rok plačila</dt><dd>17. 2. 2022</dd><dt>Datum dobave</dt><dd>15. 1. 2022</dd></dl></header>
+<section class="parties"><div class="party"><h2>Prodajalec</h2><p class="name">SLOVENSKA FIRMA</p><p class="address">SLOVENSKA CESTA 5<br/>1000 LJUBLJANA<br/>Slovenija, SI</p><dl><dt>ID za DDV</dt><dd>SI12345678</dd><dt>Davčna številka</dt><dd>SI12345678</dd><dt>Matična številka</dt><dd>7654321000</dd><dt>Elektronski naslov</dt><dd>9949:SI12345678</dd><dt>Kontakt</dt><dd>Ime Priimek</dd><dt>Pravni podatki</dt><dd>Račun pripravil
+Ime Priimek</dd></dl></div><div class="party"><h2>Kupec</h2><p class="name">HRVAŠKA FIRMA</p><p class="address">Zagrebška cesta 3<br/>10000 ZAGREB<br/>Hrvaška, HR</p><dl><dt>ID za DDV</dt><dd>HR01234567890</dd><dt>Davčna številka</dt><dd>HR01234567890</dd><dt>Elektronski naslov</dt><dd>9934:01234567890</dd></dl></div><div class="party"><h2>Dostava</h2><p class="name">HRVAŠKA FIRMA</p><p class="address">Zagrebška cesta 3<br/>10000 ZAGREB<br/>Hrvaška, HR</p></div></section>
+<section class="references"><dl><dt>Pogodba</dt><dd>125-2021</dd></dl></section>
+<section class="lines"><h2>Postavke</h2><table><thead><tr><th>Št.</th><th>Opis</th><th class="number-cell">Količina</th><th>Enota</th><th class="number-cell">Cena</th><th class="number-cell">DDV</th><th class="number-cell">Znesek</th></tr></thead><tbody><tr><td>1</td><td>Svetovalna storitev<ul class="details"><li>Popust (95): 0,00 EUR</li></ul></td><td class="number-cell">1</td><td>kos</td><td class="number-cell">5.500,0000</td><td class="number-cell">AE 0 %</td><td class="number-cell">5.500,00 EUR</td></tr></tbody></table></section>
+<section class="summary"><div class="vat"><h2>Obračun DDV</h2><table><thead><tr><th>Kategorija</th><th class="number-cell">Stopnja</th><th class="number-cell">Osnova</th><th class="number-cell">DDV</th></tr></thead><tbody><tr><td>AE – obrnjena davčna obveznost<ul class="details"><li>Obrnjena davčna obveznost - DDV ni obračunan v skladu s prvim odstavkom 25. člena ZDDV-1 (Reverse Charge - VAT is not settled under Article 44 of Directive 2006/112/EC).</li></ul></td><td class="number-cell">0 %</td><td class="number-cell">5.500,00 EUR</td><td class="number-cell">0,00 EUR</td></tr><tr><td>DDV obračuna kupec po 76.a členu ZDDV-1</td><td class="number-cell">0 %</td><td class="number-cell">5.500,00 EUR</td><td class="number-cell">0,00 EUR</td></tr></tbody></table></div><div class="totals"><table><tbody><tr><td>Skupaj postavke</td><td class="number-cell">5.500,00 EUR</td></tr><tr><td>Skupaj brez DDV</td><td class="number-cell">5.500,00 EUR</td></tr><tr><td>DDV</td><td class="number-cell">0,00 EUR</td></tr><tr><td>Skupaj z DDV</td><td class="number-cell">5.500,00 EUR</td></tr><tr class="strong"><td>Za plačilo</td><td class="number-cell">5.500,00 EUR</td></tr></tbody></table></div></section>
+<section class="payment"><div><h2>Plačilo</h2><dl><dt>Način plačila</dt><dd>Nakazilo</dd><dt>Številka bančnega računa</dt><dd>SI56011000112234455</dd><dt>Sklic</dt><dd>SI00 20-2022</dd><dt>Rok plačila</dt><dd>17. 2. 2022</dd><dt>Za plačilo</dt><dd>5.500,00 EUR</dd></dl></div></section>
+<section class="notes"><h2>Opombe</h2><p>Račun št. 20/2022</p><p>Ime Priimek#Oznaka operatera</p><p>12:26:40#Vrijeme izdavanja</p><p>Račun</p><p>Pogodba</p></section>
+</main></body>
+</html>

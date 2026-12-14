@@ -1,0 +1,232 @@
+{
+  "issues": [
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/S_FTX[5]/D_4453",
+      "value": "CRT"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/S_FTX[8]/D_4453",
+      "value": "TYP"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/S_FTX[9]/D_4453",
+      "value": "REF"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/S_FII/D_3035",
+      "value": "BB"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/S_FII/C_C078/D_3194",
+      "value": "HR01111111111111"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[1]/S_RFF/C_C506/D_1153",
+      "value": "VA"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[1]/S_RFF/C_C506/D_1154",
+      "value": "HR01234567890"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[2]/S_RFF/C_C506/D_1153",
+      "value": "AHP"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[2]/S_RFF/C_C506/D_1154",
+      "value": "HR01234567890"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG5/S_CTA/D_3139",
+      "value": "IC"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG5/S_COM/C_C076/D_3148",
+      "value": "01234567890"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG5/S_COM/C_C076/D_3155",
+      "value": "9934"
+    }
+  ],
+  "invoice": {
+    "number": "20/2022",
+    "issueDate": "2022-01-17",
+    "typeCode": "380",
+    "currencyCode": "EUR",
+    "dueDate": "2022-02-17",
+    "contractReference": "125-2021",
+    "notes": [
+      {
+        "subjectCode": "PMD",
+        "note": "Račun št. 20/2022"
+      },
+      {
+        "subjectCode": "GEN",
+        "note": "Ime Priimek#Oznaka operatera"
+      },
+      {
+        "subjectCode": "GEN",
+        "note": "12:26:40#Vrijeme izdavanja"
+      },
+      {
+        "subjectCode": "GEN",
+        "note": "Račun"
+      },
+      {
+        "subjectCode": "GEN",
+        "note": "Pogodba"
+      }
+    ],
+    "processControl": {
+      "specificationIdentifier": "urn:cen.eu:en16931:2017"
+    },
+    "seller": {
+      "name": "SLOVENSKA FIRMA",
+      "legalRegistrationId": {
+        "id": "7654321000",
+        "schemeId": "0199"
+      },
+      "vatId": "SI12345678",
+      "taxRegistrationId": "SI12345678",
+      "additionalLegalInfo": "Račun pripravil\nIme Priimek",
+      "electronicAddress": {
+        "id": "SI12345678",
+        "schemeId": "9949"
+      },
+      "address": {
+        "line1": "SLOVENSKA CESTA 5",
+        "city": "LJUBLJANA",
+        "postCode": "1000",
+        "countrySubdivision": "Slovenija",
+        "countryCode": "SI"
+      },
+      "contact": {
+        "point": "Ime Priimek"
+      }
+    },
+    "buyer": {
+      "name": "HRVAŠKA FIRMA",
+      "vatId": "HR01234567890",
+      "electronicAddress": {
+        "id": "01234567890",
+        "schemeId": "9934"
+      },
+      "address": {
+        "line1": "Zagrebška cesta 3",
+        "city": "ZAGREB",
+        "postCode": "10000",
+        "countrySubdivision": "Hrvaška",
+        "countryCode": "HR"
+      }
+    },
+    "delivery": {
+      "partyName": "HRVAŠKA FIRMA",
+      "actualDeliveryDate": "2022-01-15",
+      "address": {
+        "line1": "Zagrebška cesta 3",
+        "city": "ZAGREB",
+        "postCode": "10000",
+        "countrySubdivision": "Hrvaška",
+        "countryCode": "HR"
+      }
+    },
+    "paymentInstructions": {
+      "meansCode": "30",
+      "remittanceInformation": "SI0020-2022",
+      "creditTransfers": [
+        {
+          "accountId": "SI56011000112234455"
+        }
+      ]
+    },
+    "totals": {
+      "lineNetTotal": 550000,
+      "totalWithoutVat": 550000,
+      "vatTotal": 0,
+      "totalWithVat": 550000,
+      "amountDue": 550000
+    },
+    "vatBreakdown": [
+      {
+        "taxableAmount": 550000,
+        "taxAmount": 0,
+        "categoryCode": "AE",
+        "rate": "0",
+        "exemptionReason": "Obrnjena davčna obveznost - DDV ni obračunan v skladu s prvim odstavkom 25. člena ZDDV-1 (Reverse Charge - VAT is not settled under Article 44 of Directive 2006/112/EC)."
+      }
+    ],
+    "lines": [
+      {
+        "id": "1",
+        "quantity": "1",
+        "unitCode": "C62",
+        "netAmount": 550000,
+        "allowances": [
+          {
+            "amount": 0,
+            "baseAmount": 550000,
+            "percentage": "0",
+            "reasonCode": "95"
+          }
+        ],
+        "price": {
+          "netPrice": "5500.0000",
+          "grossPrice": "5500.0000"
+        },
+        "vat": {
+          "categoryCode": "AE",
+          "rate": "0"
+        },
+        "item": {
+          "name": "Svetovalna storitev"
+        },
+        "si": {
+          "vatTaxableAmount": 550000
+        }
+      }
+    ],
+    "si": {
+      "routing": {
+        "buyerIban": "HR011111111111111",
+        "buyerBic": "HDELSI2XXXX",
+        "buyerTaxNumber": "HR01234567890"
+      },
+      "paymentAutomation": {
+        "paymentMethod": "0",
+        "paymentPurpose": "OTHR"
+      },
+      "article76a": [
+        {
+          "taxableAmount": 550000,
+          "taxAmount": 0,
+          "rate": "0"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "issues": [
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/S_FTX[3]/D_4453",
+      "value": "CRT"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/S_FTX[6]/D_4453",
+      "value": "TYP"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/S_FTX[7]/D_4453",
+      "value": "REF"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/S_FII/D_3035",
+      "value": "BB"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/S_FII/C_C078/D_3194",
+      "value": "SI56012121212121212"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[1]/S_RFF/C_C506/D_1153",
+      "value": "AHP"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[1]/S_RFF/C_C506/D_1154",
+      "value": "SI12312312"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[2]/S_RFF/C_C506/D_1153",
+      "value": "0199"
+    },
+    {
+      "severity": "info",
+      "message": "Not carried: the official mapping has no business term for this element.",
+      "xmlPath": "M_INVOIC/G_SG2[3]/G_SG3[2]/S_RFF/C_C506/D_1154",
+      "value": "1234567000"
+    }
+  ],
+  "invoice": {
+    "number": "30-2022",
+    "issueDate": "2022-01-17",
+    "typeCode": "380",
+    "currencyCode": "EUR",
+    "dueDate": "2022-02-17",
+    "purchaseOrderReference": "N-1/2022",
+    "notes": [
+      {
+        "subjectCode": "PMD",
+        "note": "Račun št. 30-2022"
+      },
+      {
+        "subjectCode": "GEN",
+        "note": "Račun"
+      },
+      {
+        "subjectCode": "GEN",
+        "note": "Naročilo kupca"
+      }
+    ],
+    "processControl": {
+      "specificationIdentifier": "urn:cen.eu:en16931:2017"
+    },
+    "seller": {
+      "name": "SADJARSTVO JANEZ",
+      "legalRegistrationId": {
+        "id": "1234567000",
+        "schemeId": "0199"
+      },
+      "taxRegistrationId": "10102020",
+      "additionalLegalInfo": "Račun pripravil\nIME PRIIMEK",
+      "address": {
+        "line1": "SADJARSKA ULICA 3",
+        "city": "LJUBLJANA",
+        "postCode": "1000",
+        "countrySubdivision": "SLOVENIJA",
+        "countryCode": "SI"
+      },
+      "contact": {
+        "point": "IME PRIIMEK"
+      }
+    },
+    "buyer": {
+      "name": "DOM STAREJŠIH OBČANOV",
+      "legalRegistrationId": {
+        "id": "1234567000",
+        "schemeId": "0199"
+      },
+      "address": {
+        "line1": "STARI TRG 1",
+        "city": "LJUBLJANA",
+        "postCode": "1000",
+        "countrySubdivision": "Slovenija",
+        "countryCode": "SI"
+      }
+    },
+    "delivery": {
+      "partyName": "DOM STAREJŠIH OBČANOV",
+      "actualDeliveryDate": "2022-01-14",
+      "address": {
+        "line1": "STARI TRG 1",
+        "city": "LJUBLJANA",
+        "postCode": "1000",
+        "countrySubdivision": "Slovenija",
+        "countryCode": "SI"
+      }
+    },
+    "paymentInstructions": {
+      "meansCode": "30",
+      "remittanceInformation": "SI99",
+      "creditTransfers": [
+        {
+          "accountId": "SI56020111111111100",
+          "serviceProviderId": "LJBASIX0XXX"
+        }
+      ]
+    },
+    "charges": [
+      {
+        "amount": 496,
+        "baseAmount": 6200,
+        "percentage": "8",
+        "vatCategoryCode": "O",
+        "reason": "Pavšalno nadomestilo 8%"
+      }
+    ],
+    "totals": {
+      "lineNetTotal": 6200,
+      "chargeTotal": 496,
+      "totalWithoutVat": 6696,
+      "vatTotal": 0,
+      "totalWithVat": 6696,
+      "amountDue": 6696
+    },
+    "vatBreakdown": [
+      {
+        "taxableAmount": 6200,
+        "taxAmount": 0,
+        "categoryCode": "O",
+        "exemptionReason": "DDV ni obračunan v skladu s 94. členom ZDDV-1. \nPravica do pavšalnega nadomestila v skladu s 95. členom ZDDV -1: Ime in naslov imetnika dovoljenja ter številka in datum dovoljenja za uveljavljanje pravice do pavšalnega nadomestila."
+      }
+    ],
+    "lines": [
+      {
+        "id": "0",
+        "quantity": "30",
+        "unitCode": "KGM",
+        "netAmount": 3600,
+        "price": {
+          "netPrice": "1.20",
+          "grossPrice": "1.20"
+        },
+        "vat": {
+          "categoryCode": "O"
+        },
+        "item": {
+          "name": "JABOLKA"
+        },
+        "si": {
+          "vatTaxableAmount": 3600
+        }
+      },
+      {
+        "id": "1",
+        "quantity": "20",
+        "unitCode": "KGM",
+        "netAmount": 2600,
+        "price": {
+          "netPrice": "1.30",
+          "grossPrice": "1.30"
+        },
+        "vat": {
+          "categoryCode": "O"
+        },
+        "item": {
+          "name": "HRUŠKE"
+        },
+        "si": {
+          "vatTaxableAmount": 2600
+        }
+      }
+    ],
+    "si": {
+      "routing": {
+        "buyerIban": "SI56012121212121212",
+        "buyerBic": "BSLJSI2XXXX",
+        "buyerTaxNumber": "SI12312312"
+      },
+      "paymentAutomation": {
+        "paymentMethod": "0",
+        "paymentPurpose": "OTHR"
+      }
+    }
+  }
+}

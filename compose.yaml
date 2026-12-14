@@ -1,0 +1,17 @@
+# Services that sloval's hosted side needs. `docker compose up kosit` starts the KoSIT validator on
+# http://127.0.0.1:8081, reachable from this machine only.
+services:
+  kosit:
+    build: services/kosit
+    ports:
+      - 127.0.0.1:8081:8080
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # The JVM takes three quarters of this for its heap, and exits when it runs out, to be restarted.
+    mem_limit: 2g
+    restart: unless-stopped

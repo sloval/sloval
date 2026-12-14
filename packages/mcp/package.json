@@ -1,0 +1,73 @@
+{
+  "name": "@sloval/mcp",
+  "version": "0.0.0",
+  "description": "MCP server for Slovenian e-invoices (e-SLOG 2.0, Peppol UBL), UPN QR payment slips and working days",
+  "private": true,
+  "license": "Apache-2.0",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agents",
+    "e-invoice",
+    "e-slog",
+    "peppol",
+    "upn-qr",
+    "slovenia"
+  ],
+  "homepage": "https://github.com/sloval/sloval/tree/main/packages/mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sloval/sloval.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/sloval/sloval/issues"
+  },
+  "mcpName": "io.github.sloval/sloval",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.16"
+  },
+  "bin": {
+    "sloval-mcp": "./dist/bin/stdio.js"
+  },
+  "exports": {
+    ".": {
+      "@sloval/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true, maxRetries: 3 })\" && tsc -p tsconfig.build.json",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@sloval/core": "workspace:*",
+    "@sloval/lookup": "workspace:*",
+    "@sloval/validate": "workspace:*",
+    "jpeg-js": "^0.4.4",
+    "zod": "^4.6.7",
+    "zxing-wasm": "^3.1.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0"
+  }
+}

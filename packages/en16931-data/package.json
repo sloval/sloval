@@ -1,0 +1,58 @@
+{
+  "name": "@sloval/en16931-data",
+  "version": "0.0.0",
+  "description": "The EN 16931 e-invoicing business rules and code lists, as data from CEN's Schematron",
+  "private": true,
+  "license": "EUPL-1.2",
+  "keywords": [
+    "en16931",
+    "e-invoice",
+    "einvoicing",
+    "schematron",
+    "business-rules",
+    "peppol"
+  ],
+  "homepage": "https://github.com/sloval/sloval/tree/main/packages/en16931-data#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sloval/sloval.git",
+    "directory": "packages/en16931-data"
+  },
+  "bugs": {
+    "url": "https://github.com/sloval/sloval/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.16"
+  },
+  "exports": {
+    ".": {
+      "@sloval/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true, maxRetries: 3 })\" && tsc -p tsconfig.build.json",
+    "prepack": "pnpm run build"
+  },
+  "devDependencies": {
+    "@sloval/core": "workspace:*"
+  }
+}

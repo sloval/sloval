@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sl">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Račun TOSL110</title><style>
+@page { size: A4; margin: 15mm 15mm 18mm; }
+* { box-sizing: border-box; }
+html { background: #fff; color: #111; }
+body { margin: 0; font: 9.5pt/1.35 "Noto Sans", "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 180mm; margin: 0 auto; }
+h1 { font-size: 20pt; margin: 0; }
+h2 { font-size: 9.5pt; margin: 0 0 1.5mm; text-transform: uppercase; letter-spacing: 0.04em; color: #555; break-after: avoid; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; margin-bottom: 8mm; }
+header > * { min-width: 0; }
+header > dl { flex: none; }
+.number { overflow-wrap: anywhere; }
+.number { font-size: 12pt; margin: 1mm 0 0; }
+dl { display: grid; grid-template-columns: max-content auto; gap: 0.5mm 4mm; margin: 0; }
+dt { color: #555; }
+dd { margin: 0; white-space: pre-line; }
+td, dd, li, .party p, .notes p { overflow-wrap: anywhere; }
+.parties > *, .summary > *, .payment > *, dl > * { min-width: 0; }
+.parties { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 10mm; margin-bottom: 6mm; }
+.party p { margin: 0; }
+.party .name { font-weight: 700; }
+.party .address { margin-bottom: 1.5mm; }
+section { margin-bottom: 6mm; break-inside: avoid; }
+section.lines { break-inside: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 600; color: #555; border-bottom: 0.4mm solid #111; padding: 1mm 1.5mm; }
+td { vertical-align: top; border-bottom: 0.2mm solid #ccc; padding: 1.2mm 1.5mm; }
+tr { break-inside: avoid; }
+.number-cell { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.details { margin: 0.5mm 0 0; padding: 0; list-style: none; color: #555; font-size: 8.5pt; white-space: pre-line; }
+.summary { display: grid; grid-template-columns: 1fr 75mm; gap: 10mm; }
+.totals td { border: 0; padding: 0.6mm 1.5mm; }
+.totals .strong td { font-weight: 700; font-size: 11pt; border-top: 0.4mm solid #111; padding-top: 1.5mm; }
+.payment { display: flex; justify-content: space-between; gap: 10mm; }
+figure { margin: 0; text-align: center; flex: none; }
+figcaption { font-size: 8pt; color: #555; margin-top: 1mm; }
+.notes p { margin: 0 0 1.5mm; white-space: pre-line; }
+</style></head>
+<body><main class="invoice">
+<header><div><h1>Račun</h1><p class="number">TOSL110</p></div><dl class="dates"><dt>Datum izdaje</dt><dd>10. 4. 2013</dd><dt>Rok plačila</dt><dd>10. 5. 2013</dd><dt>Datum dobave</dt><dd>15. 4. 2013</dd><dt>Obdobje</dt><dd>10. 3. 2013 – 10. 4. 2013</dd><dt>Datum nastanka obveznosti za DDV</dt><dd>10. 4. 2013</dd><dt>Obveznost za DDV</dt><dd>ob dobavi</dd></dl></header>
+<section class="parties"><div class="party"><h2>Prodajalec</h2><p class="name">SellerCompany</p><p class="address">Hoofdstraat 4<br/>Om de hoek<br/>Om de hoek 2<br/>54321 Grootstad<br/>Overijssel, NL</p><dl><dt>Trgovsko ime</dt><dd>SelCo</dd><dt>ID za DDV</dt><dd>NL16356706</dd><dt>Davčna številka</dt><dd>NL16356706</dd><dt>Matična številka</dt><dd>NL16356706</dd><dt>Identifikator</dt><dd>5790000434101 (0088)</dd><dt>Elektronski naslov</dt><dd>EM:info@selco.nl</dd><dt>Kontakt</dt><dd>Anthon Larsen</dd><dt>Telefon</dt><dd>3198989898</dd><dt>E-pošta</dt><dd>anthon@selco.nl</dd><dt>Pravni podatki</dt><dd>Export</dd></dl></div><div class="party"><h2>Kupec</h2><p class="name">BuyerCompany ltd</p><p class="address">Anystreet, Building 1<br/>5th floor<br/>5th door<br/>101 Anytown<br/>Jutland, DK</p><dl><dt>Trgovsko ime</dt><dd>Buyco</dd><dt>ID za DDV</dt><dd>DK16356607</dd><dt>Davčna številka</dt><dd>DK16356607</dd><dt>Matična številka</dt><dd>DK16356607</dd><dt>Identifikator</dt><dd>5790000436057 (0088)</dd><dt>Elektronski naslov</dt><dd>EM:info@buyercompany.dk</dd><dt>Kontakt</dt><dd>John Hansen</dd><dt>Telefon</dt><dd>4598989898</dd><dt>E-pošta</dt><dd>info@buyercompany.dk</dd></dl></div><div class="party"><h2>Prejemnik plačila</h2><p class="name">Dagober Duck</p><dl><dt>Identifikator</dt><dd>DK16356608 (0088)</dd><dt>Matična številka</dt><dd>DK16356608</dd></dl></div><div class="party"><h2>Davčni zastopnik</h2><p class="name">Dick Panama</p><p class="address">AnyStreet, buliding 1<br/>6th floor<br/>6th door<br/>101 Anytown<br/>Jutland, DK</p><dl><dt>ID za DDV</dt><dd>DK16356609</dd></dl></div><div class="party"><h2>Dostava</h2><p class="name">Logistic service ltd</p><p class="address">Delivery street<br/>Gate 15<br/>Floor 2<br/>9000 Delivery city<br/>Jutland, DK</p><dl><dt>Identifikator</dt><dd>579000436068 (0088)</dd></dl></div></section>
+<section class="references"><dl><dt>Referenca kupca</dt><dd>qwerty</dd><dt>Naročilnica</dt><dd>PO4711</dd><dt>Prodajno naročilo</dt><dd>123</dd><dt>Pogodba</dt><dd>2013-05</dd><dt>Projekt</dt><dd>Project345</dd><dt>Dobavnica</dt><dd>5433</dd><dt>Prevzemnica</dt><dd>3544</dd><dt>Razpis ali sklop</dt><dd>Lot567</dd><dt>Predmet računa</dt><dd>OBJ999 (ATS)</dd><dt>Stroškovno mesto kupca</dt><dd>67543</dd><dt>Predhodni račun</dt><dd>TOSL109 (10. 3. 2013)</dd><dt>EOR</dt><dd>56dcaf93-933a-497d-b864-0ba1e8f4fa23</dd><dt>ZOI</dt><dd>8402f0a963e37b2258e034fc8ae7ffc1</dd><dt>Čas izdaje</dt><dd>10. 4. 2013 15:03:50</dd><dt>Oznaka operaterja</dt><dd>PRODAJALEC1</dd></dl></section>
+<section class="lines"><h2>Postavke</h2><table><thead><tr><th>Št.</th><th>Opis</th><th class="number-cell">Količina</th><th>Enota</th><th class="number-cell">Cena</th><th class="number-cell">DDV</th><th class="number-cell">Znesek</th></tr></thead><tbody><tr><td>1</td><td>Printing paper<ul class="details"><li>printing paper, 2mm</li><li>first line</li><li>Šifra: JB007</li><li>Šifra kupca: BUY123</li><li>Standardna šifra: 1234567890128 (0160)</li><li>Država porekla: NL</li><li>Klasifikacija: 123444321 (ZZZ)</li><li>Vrstica naročila: 1</li><li>Stroškovno mesto kupca: ACC7654</li><li>Predmet računa: Object 2 (AVE)</li><li>Obdobje: 10. 3. 2013 – 10. 4. 2013</li><li>Bruto cena: 1,1000</li><li>Popust na ceno: 0,1000</li><li>Thickness: 2 mm</li><li>Popust (Loyal customer): -100,00 DKK</li><li>Dodatni strošek (Packaging): 100,00 DKK</li></ul></td><td class="number-cell">1.000</td><td>kos</td><td class="number-cell">1,0000</td><td class="number-cell">25 %</td><td class="number-cell">1.000,00 DKK</td></tr><tr><td>2</td><td>Parker Pen<ul class="details"><li>Perker Pen, Black, model Sansa</li><li>Second line</li><li>Šifra: JB008</li><li>Država porekla: NL</li><li>Vrstica naročila: 2</li><li>Stroškovno mesto kupca: ACC7654</li><li>Predmet računa: Object 2 (AVE)</li><li>Obdobje: 10. 3. 2013 – 10. 4. 2013</li></ul></td><td class="number-cell">100</td><td>kos</td><td class="number-cell">5,0000</td><td class="number-cell">25 %</td><td class="number-cell">500,00 DKK</td></tr><tr><td>3</td><td>American Cookies<ul class="details"><li>Šifra: JB009</li></ul></td><td class="number-cell">500</td><td>kos</td><td class="number-cell">5,0000</td><td class="number-cell">12 %</td><td class="number-cell">2.500,00 DKK</td></tr></tbody></table></section>
+<section class="summary"><div class="vat"><h2>Obračun DDV</h2><table><thead><tr><th>Kategorija</th><th class="number-cell">Stopnja</th><th class="number-cell">Osnova</th><th class="number-cell">DDV</th></tr></thead><tbody><tr><td>S – obdavčeno</td><td class="number-cell">25 %</td><td class="number-cell">1.500,00 DKK</td><td class="number-cell">375,00 DKK</td></tr><tr><td>S – obdavčeno</td><td class="number-cell">12 %</td><td class="number-cell">2.500,00 DKK</td><td class="number-cell">300,00 DKK</td></tr><tr><td>DDV obračuna kupec po 76.a členu ZDDV-1</td><td class="number-cell">12 %</td><td class="number-cell">2.500,00 DKK</td><td class="number-cell">300,00 DKK</td></tr></tbody></table></div><div class="totals"><table><tbody><tr><td>Skupaj postavke</td><td class="number-cell">4.000,00 DKK</td></tr><tr><td>Popust (Loyal customer; DDV 25 %)</td><td class="number-cell">-150,00 DKK</td></tr><tr><td>Dodatni strošek (Packaging; DDV 25 %)</td><td class="number-cell">150,00 DKK</td></tr><tr><td>Skupaj brez DDV</td><td class="number-cell">4.000,00 DKK</td></tr><tr><td>DDV</td><td class="number-cell">675,00 DKK</td></tr><tr><td>Skupaj z DDV</td><td class="number-cell">4.675,00 DKK</td></tr><tr><td>Že plačano</td><td class="number-cell">2.337,50 DKK</td></tr><tr><td>Zaokrožitev</td><td class="number-cell">0,00 DKK</td></tr><tr class="strong"><td>Za plačilo</td><td class="number-cell">2.337,50 DKK</td></tr><tr><td>DDV v valuti obračuna</td><td class="number-cell">628,62 EUR</td></tr></tbody></table></div></section>
+<section class="payment"><div><h2>Plačilo</h2><dl><dt>Način plačila</dt><dd>Half prepaid</dd><dt>Številka bančnega računa</dt><dd>DK1212341234123412</dd><dt>Imetnik bančnega računa</dt><dd>SellerCompany</dd><dt>BIC</dt><dd>DNBANOKK</dd><dt>Sklic</dt><dd>Payref1</dd><dt>Rok plačila</dt><dd>10. 5. 2013</dd><dt>Za plačilo</dt><dd>2.337,50 DKK</dd><dt>Plačilni pogoji</dt><dd>50% prepaid, 50% within one month
+Additional text line 2
+Additional text line 3
+Additional text line 4
+Additional text line 5</dd><dt>Referenca soglasja</dt><dd>123456</dd><dt>Identifikator upnika</dt><dd>DK5678</dd><dt>Obremenjeni bančni račun</dt><dd>DK1212341234123412</dd><dt>Kartica</dt><dd>**** 5100, John hansen</dd></dl></div></section>
+<section class="notes"><h2>Opombe</h2><p>Ordered through our website</p><p>TOSL110</p></section>
+</main></body>
+</html>

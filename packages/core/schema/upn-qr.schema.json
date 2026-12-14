@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "payer": {
+      "type": "object",
+      "properties": {
+        "iban": {
+          "type": "string",
+          "minLength": 1,
+          "description": "IBAN, without spaces (UPN QR field 2 for the payer, 15 for the recipient)"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SI or RF payment reference, without spaces (field 5 for the payer, 16 for the recipient)"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name (field 6 for the payer, 17 for the recipient)"
+        },
+        "street": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Street and number (field 7 for the payer, 18 for the recipient)"
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Postcode and city (field 8 for the payer, 19 for the recipient)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "deposit": {
+      "type": "boolean",
+      "description": "Deposit (UPN QR field 3). Marked with X when true."
+    },
+    "withdrawal": {
+      "type": "boolean",
+      "description": "Withdrawal (UPN QR field 4). Marked with X when true."
+    },
+    "amount": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991,
+      "description": "Amount (UPN QR field 9). Integer cents of a euro."
+    },
+    "paymentDate": {
+      "type": "string",
+      "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})$",
+      "format": "date",
+      "description": "Payment date (UPN QR field 10). YYYY-MM-DD."
+    },
+    "urgent": {
+      "type": "boolean",
+      "description": "Urgent (UPN QR field 11). Marked with X when true."
+    },
+    "purposeCode": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Purpose code, four capital letters such as OTHR (UPN QR field 12)"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Purpose of payment (UPN QR field 13)"
+    },
+    "deadline": {
+      "type": "string",
+      "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})$",
+      "format": "date",
+      "description": "Payment deadline (UPN QR field 14). YYYY-MM-DD."
+    },
+    "recipient": {
+      "type": "object",
+      "properties": {
+        "iban": {
+          "type": "string",
+          "minLength": 1,
+          "description": "IBAN, without spaces (UPN QR field 2 for the payer, 15 for the recipient)"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SI or RF payment reference, without spaces (field 5 for the payer, 16 for the recipient)"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name (field 6 for the payer, 17 for the recipient)"
+        },
+        "street": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Street and number (field 7 for the payer, 18 for the recipient)"
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Postcode and city (field 8 for the payer, 19 for the recipient)"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "purposeCode",
+    "purpose"
+  ],
+  "additionalProperties": false,
+  "description": "The data of a UPN QR payment slip code."
+}

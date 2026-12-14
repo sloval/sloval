@@ -1,0 +1,17 @@
+@sloval/en16931-data
+
+The EN 16931 business rules (BR-n), each with its ID, severity and official text, and the code
+lists that the code-list rules (BR-CL-n) and BR-CO-09 check, extracted from CEN's EN 16931
+Schematron for UBL. Each rule's text is kept as written, without the »[BR-n]-« prefix that repeats
+its ID; the code lists are read from the rules' tests.
+
+  Source: EN 16931 validation artefacts, Schematron for UBL (CEN-EN16931-UBL.sch), version 1.3.16,
+  CEN/TC 434, https://github.com/ConnectingEurope/eInvoicing-EN16931
+  Copy used: the one in Peppol BIS Billing 3.0.22-hotfix,
+  https://github.com/OpenPEPPOL/peppol-bis-invoice-3 (rules/sch/CEN-EN16931-UBL.sch)
+  Licence: European Union Public Licence (EUPL) v. 1.2
+
+The data is in src/official.generated.ts, the source code, which this package includes, and
+dist/official.generated.js, built from it. This package is distributed under the same licence, the
+EUPL 1.2 (LICENSE). The rest of sloval, including @sloval/validate, which uses this package, is
+under the Apache License, Version 2.0.

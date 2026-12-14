@@ -1,0 +1,1584 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "number": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Invoice number (BT-1)"
+    },
+    "issueDate": {
+      "type": "string",
+      "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})$",
+      "format": "date",
+      "description": "Invoice issue date (BT-2). YYYY-MM-DD."
+    },
+    "typeCode": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Invoice type code (BT-3). Code from UNTDID 1001, e.g. 380 commercial invoice, 381 credit note."
+    },
+    "currencyCode": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Invoice currency code (BT-5). Code from ISO 4217."
+    },
+    "vatAccountingCurrencyCode": {
+      "type": "string",
+      "minLength": 1,
+      "description": "VAT accounting currency code (BT-6). Code from ISO 4217."
+    },
+    "vatPointDate": {
+      "type": "string",
+      "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})$",
+      "format": "date",
+      "description": "Value added tax point date (BT-7). YYYY-MM-DD."
+    },
+    "vatPointDateCode": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Value added tax point date code (BT-8). Code from UNTDID 2005: 3, 35 or 432."
+    },
+    "dueDate": {
+      "type": "string",
+      "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})$",
+      "format": "date",
+      "description": "Payment due date (BT-9). YYYY-MM-DD."
+    },
+    "buyerReference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Buyer reference (BT-10)"
+    },
+    "projectReference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Project reference (BT-11)"
+    },
+    "contractReference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Contract reference (BT-12)"
+    },
+    "purchaseOrderReference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Purchase order reference (BT-13)"
+    },
+    "salesOrderReference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Sales order reference (BT-14)"
+    },
+    "receivingAdviceReference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Receiving advice reference (BT-15)"
+    },
+    "despatchAdviceReference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Despatch advice reference (BT-16)"
+    },
+    "tenderOrLotReference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tender or lot reference (BT-17)"
+    },
+    "invoicedObjectIdentifier": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Invoiced object identifier (BT-18)"
+        },
+        "schemeId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Scheme identifier (BT-18-1). Code from UNTDID 1153."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "buyerAccountingReference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Buyer accounting reference (BT-19)"
+    },
+    "paymentTerms": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Payment terms (BT-20)"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "subjectCode": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Invoice note subject code (BT-21). Code from UNTDID 4451."
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Invoice note (BT-22)"
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "additionalProperties": false,
+        "description": "Invoice note (BG-1)"
+      }
+    },
+    "processControl": {
+      "type": "object",
+      "properties": {
+        "businessProcessType": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Business process type (BT-23)"
+        },
+        "specificationIdentifier": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Specification identifier (BT-24)"
+        }
+      },
+      "required": [
+        "specificationIdentifier"
+      ],
+      "additionalProperties": false,
+      "description": "Process control (BG-2). EN 16931 requires the specification identifier in the document; when this is omitted, the writer for the target syntax supplies it."
+    },
+    "precedingInvoices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Preceding Invoice number (BT-25)"
+          },
+          "issueDate": {
+            "type": "string",
+            "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})$",
+            "format": "date",
+            "description": "Preceding Invoice issue date (BT-26). YYYY-MM-DD."
+          }
+        },
+        "required": [
+          "number"
+        ],
+        "additionalProperties": false,
+        "description": "Preceding invoice reference (BG-3)"
+      }
+    },
+    "seller": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Seller name (BT-27)"
+        },
+        "tradingName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Seller trading name (BT-28)"
+        },
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Seller identifier (BT-29)"
+              },
+              "schemeId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Seller identifier identification scheme identifier (BT-29-1). Code from ISO/IEC 6523 ICD."
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "legalRegistrationId": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller legal registration identifier (BT-30)"
+            },
+            "schemeId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller legal registration identifier identification scheme identifier (BT-30-1). Code from ISO/IEC 6523 ICD."
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "vatId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Seller VAT identifier (BT-31)"
+        },
+        "taxRegistrationId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Seller tax registration identifier (BT-32)"
+        },
+        "additionalLegalInfo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Seller additional legal information (BT-33)"
+        },
+        "electronicAddress": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller electronic address (BT-34)"
+            },
+            "schemeId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller electronic address identification scheme identifier (BT-34-1). Code from CEF EAS."
+            }
+          },
+          "required": [
+            "id",
+            "schemeId"
+          ],
+          "additionalProperties": false
+        },
+        "address": {
+          "type": "object",
+          "properties": {
+            "line1": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller address line 1 (BT-35)"
+            },
+            "line2": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller address line 2 (BT-36)"
+            },
+            "line3": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller address line 3 (BT-162)"
+            },
+            "city": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller city (BT-37)"
+            },
+            "postCode": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller post code (BT-38)"
+            },
+            "countrySubdivision": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller country subdivision (BT-39)"
+            },
+            "countryCode": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller country code (BT-40). Code from ISO 3166-1 alpha-2."
+            }
+          },
+          "required": [
+            "countryCode"
+          ],
+          "additionalProperties": false,
+          "description": "Seller postal address (BG-5)"
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "point": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller contact point (BT-41)"
+            },
+            "telephone": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller contact telephone number (BT-42)"
+            },
+            "email": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Seller contact email address (BT-43)"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Seller contact (BG-6)"
+        }
+      },
+      "required": [
+        "name",
+        "address"
+      ],
+      "additionalProperties": false,
+      "description": "Seller (BG-4)"
+    },
+    "buyer": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Buyer name (BT-44)"
+        },
+        "tradingName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Buyer trading name (BT-45)"
+        },
+        "identifier": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer identifier (BT-46)"
+            },
+            "schemeId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer identifier identification scheme identifier (BT-46-1). Code from ISO/IEC 6523 ICD."
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "legalRegistrationId": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer legal registration identifier (BT-47)"
+            },
+            "schemeId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer legal registration identifier identification scheme identifier (BT-47-1). Code from ISO/IEC 6523 ICD."
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "vatId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Buyer VAT identifier (BT-48)"
+        },
+        "electronicAddress": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer electronic address (BT-49)"
+            },
+            "schemeId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer electronic address identification scheme identifier (BT-49-1). Code from CEF EAS."
+            }
+          },
+          "required": [
+            "id",
+            "schemeId"
+          ],
+          "additionalProperties": false
+        },
+        "address": {
+          "type": "object",
+          "properties": {
+            "line1": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer address line 1 (BT-50)"
+            },
+            "line2": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer address line 2 (BT-51)"
+            },
+            "line3": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer address line 3 (BT-163)"
+            },
+            "city": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer city (BT-52)"
+            },
+            "postCode": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer post code (BT-53)"
+            },
+            "countrySubdivision": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer country subdivision (BT-54)"
+            },
+            "countryCode": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer country code (BT-55). Code from ISO 3166-1 alpha-2."
+            }
+          },
+          "required": [
+            "countryCode"
+          ],
+          "additionalProperties": false,
+          "description": "Buyer postal address (BG-8)"
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "point": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer contact point (BT-56)"
+            },
+            "telephone": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer contact telephone number (BT-57)"
+            },
+            "email": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer contact email address (BT-58)"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Buyer contact (BG-9)"
+        }
+      },
+      "required": [
+        "name",
+        "address"
+      ],
+      "additionalProperties": false,
+      "description": "Buyer (BG-7)"
+    },
+    "payee": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Payee name (BT-59)"
+        },
+        "identifier": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Payee identifier (BT-60)"
+            },
+            "schemeId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Payee identifier identification scheme identifier (BT-60-1). Code from ISO/IEC 6523 ICD."
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "legalRegistrationId": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Payee legal registration identifier (BT-61)"
+            },
+            "schemeId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Payee legal registration identifier identification scheme identifier (BT-61-1). Code from ISO/IEC 6523 ICD."
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "description": "Payee (BG-10), when different from the seller"
+    },
+    "taxRepresentative": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Seller tax representative name (BT-62)"
+        },
+        "vatId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Seller tax representative VAT identifier (BT-63)"
+        },
+        "address": {
+          "type": "object",
+          "properties": {
+            "line1": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Tax representative address line 1 (BT-64)"
+            },
+            "line2": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Tax representative address line 2 (BT-65)"
+            },
+            "line3": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Tax representative address line 3 (BT-164)"
+            },
+            "city": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Tax representative city (BT-66)"
+            },
+            "postCode": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Tax representative post code (BT-67)"
+            },
+            "countrySubdivision": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Tax representative country subdivision (BT-68)"
+            },
+            "countryCode": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Tax representative country code (BT-69). Code from ISO 3166-1 alpha-2."
+            }
+          },
+          "required": [
+            "countryCode"
+          ],
+          "additionalProperties": false,
+          "description": "Seller tax representative postal address (BG-12)"
+        }
+      },
+      "required": [
+        "name",
+        "vatId",
+        "address"
+      ],
+      "additionalProperties": false,
+      "description": "Seller tax representative party (BG-11)"
+    },
+    "delivery": {
+      "type": "object",
+      "properties": {
+        "partyName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Deliver to party name (BT-70)"
+        },
+        "locationId": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Deliver to location identifier (BT-71)"
+            },
+            "schemeId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Deliver to location identifier identification scheme identifier (BT-71-1). Code from ISO/IEC 6523 ICD."
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "actualDeliveryDate": {
+          "type": "string",
+          "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})$",
+          "format": "date",
+          "description": "Actual delivery date (BT-72). YYYY-MM-DD."
+        },
+        "address": {
+          "type": "object",
+          "properties": {
+            "line1": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Deliver to address line 1 (BT-75)"
+            },
+            "line2": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Deliver to address line 2 (BT-76)"
+            },
+            "line3": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Deliver to address line 3 (BT-165)"
+            },
+            "city": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Deliver to city (BT-77)"
+            },
+            "postCode": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Deliver to post code (BT-78)"
+            },
+            "countrySubdivision": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Deliver to country subdivision (BT-79)"
+            },
+            "countryCode": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Deliver to country code (BT-80). Code from ISO 3166-1 alpha-2."
+            }
+          },
+          "required": [
+            "countryCode"
+          ],
+          "additionalProperties": false,
+          "description": "Deliver to address (BG-15)"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Delivery information (BG-13)"
+    },
+    "invoicingPeriod": {
+      "type": "object",
+      "properties": {
+        "startDate": {
+          "type": "string",
+          "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})$",
+          "format": "date",
+          "description": "Invoicing period start date (BT-73). YYYY-MM-DD."
+        },
+        "endDate": {
+          "type": "string",
+          "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})$",
+          "format": "date",
+          "description": "Invoicing period end date (BT-74). YYYY-MM-DD."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Delivery or invoice period (BG-14)"
+    },
+    "paymentInstructions": {
+      "type": "object",
+      "properties": {
+        "meansCode": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Payment means type code (BT-81). Code from UNTDID 4461, e.g. 30 credit transfer, 58 SEPA credit transfer."
+        },
+        "meansText": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Payment means text (BT-82)"
+        },
+        "remittanceInformation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Remittance information (BT-83). For Slovenian payments, the SI or RF payment reference."
+        },
+        "creditTransfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "accountId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Payment account identifier (BT-84)"
+              },
+              "accountName": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Payment account name (BT-85)"
+              },
+              "serviceProviderId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Payment service provider identifier (BT-86)"
+              }
+            },
+            "required": [
+              "accountId"
+            ],
+            "additionalProperties": false,
+            "description": "Credit transfer (BG-17)"
+          }
+        },
+        "paymentCard": {
+          "type": "object",
+          "properties": {
+            "primaryAccountNumber": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Payment card primary account number (BT-87)"
+            },
+            "holderName": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Payment card holder name (BT-88)"
+            }
+          },
+          "required": [
+            "primaryAccountNumber"
+          ],
+          "additionalProperties": false,
+          "description": "Payment card information (BG-18)"
+        },
+        "directDebit": {
+          "type": "object",
+          "properties": {
+            "mandateReference": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Mandate reference identifier (BT-89)"
+            },
+            "creditorId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Bank assigned creditor identifier (BT-90)"
+            },
+            "debitedAccountId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Debited account identifier (BT-91)"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Direct debit (BG-19)"
+        }
+      },
+      "required": [
+        "meansCode"
+      ],
+      "additionalProperties": false,
+      "description": "Payment instructions (BG-16)"
+    },
+    "allowances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Document level allowance amount (BT-92). Integer cents."
+          },
+          "baseAmount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Document level allowance base amount (BT-93). Integer cents."
+          },
+          "percentage": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+            "description": "Document level allowance percentage (BT-94). Decimal string, e.g. \"12.5\"."
+          },
+          "vatCategoryCode": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Document level allowance VAT category code (BT-95). Code from UNTDID 5305: S standard rate, Z zero rated, E exempt, AE reverse charge, K intra-community supply, G export outside the EU, O outside the scope of VAT, L Canary Islands, M Ceuta and Melilla."
+          },
+          "vatRate": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+            "description": "Document level allowance VAT rate (BT-96). Decimal string, e.g. \"12.5\"."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Document level allowance reason (BT-97)"
+          },
+          "reasonCode": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Document level allowance reason code (BT-98). Code from UNTDID 5189."
+          }
+        },
+        "required": [
+          "amount",
+          "vatCategoryCode"
+        ],
+        "additionalProperties": false,
+        "description": "Document level allowance (BG-20)"
+      }
+    },
+    "charges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Document level charge amount (BT-99). Integer cents."
+          },
+          "baseAmount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Document level charge base amount (BT-100). Integer cents."
+          },
+          "percentage": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+            "description": "Document level charge percentage (BT-101). Decimal string, e.g. \"12.5\"."
+          },
+          "vatCategoryCode": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Document level charge VAT category code (BT-102). Code from UNTDID 5305: S standard rate, Z zero rated, E exempt, AE reverse charge, K intra-community supply, G export outside the EU, O outside the scope of VAT, L Canary Islands, M Ceuta and Melilla."
+          },
+          "vatRate": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+            "description": "Document level charge VAT rate (BT-103). Decimal string, e.g. \"12.5\"."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Document level charge reason (BT-104)"
+          },
+          "reasonCode": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Document level charge reason code (BT-105). Code from UNTDID 7161."
+          }
+        },
+        "required": [
+          "amount",
+          "vatCategoryCode"
+        ],
+        "additionalProperties": false,
+        "description": "Document level charge (BG-21)"
+      }
+    },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "lineNetTotal": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Sum of Invoice line net amount (BT-106). Integer cents."
+        },
+        "allowanceTotal": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Sum of allowances on document level (BT-107). Integer cents."
+        },
+        "chargeTotal": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Sum of charges on document level (BT-108). Integer cents."
+        },
+        "totalWithoutVat": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Invoice total amount without VAT (BT-109). Integer cents."
+        },
+        "vatTotal": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Invoice total VAT amount (BT-110). Integer cents."
+        },
+        "vatTotalInAccountingCurrency": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Invoice total VAT amount in accounting currency (BT-111). Integer cents."
+        },
+        "totalWithVat": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Invoice total amount with VAT (BT-112). Integer cents."
+        },
+        "paidAmount": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Paid amount (BT-113). Integer cents."
+        },
+        "roundingAmount": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Rounding amount (BT-114). Integer cents."
+        },
+        "amountDue": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Amount due for payment (BT-115). Integer cents."
+        }
+      },
+      "required": [
+        "lineNetTotal",
+        "totalWithoutVat",
+        "totalWithVat",
+        "amountDue"
+      ],
+      "additionalProperties": false,
+      "description": "Document totals (BG-22)"
+    },
+    "vatBreakdown": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "taxableAmount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "VAT category taxable amount (BT-116). Integer cents."
+          },
+          "taxAmount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "VAT category tax amount (BT-117). Integer cents."
+          },
+          "categoryCode": {
+            "type": "string",
+            "minLength": 1,
+            "description": "VAT category code (BT-118). Code from UNTDID 5305: S standard rate, Z zero rated, E exempt, AE reverse charge, K intra-community supply, G export outside the EU, O outside the scope of VAT, L Canary Islands, M Ceuta and Melilla."
+          },
+          "rate": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+            "description": "VAT category rate (BT-119). Decimal string, e.g. \"12.5\"."
+          },
+          "exemptionReason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "VAT exemption reason text (BT-120)"
+          },
+          "exemptionReasonCode": {
+            "type": "string",
+            "minLength": 1,
+            "description": "VAT exemption reason code (BT-121). Code from CEF VATEX."
+          }
+        },
+        "required": [
+          "taxableAmount",
+          "taxAmount",
+          "categoryCode"
+        ],
+        "additionalProperties": false,
+        "description": "VAT breakdown (BG-23)"
+      }
+    },
+    "supportingDocuments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Supporting document reference (BT-122)"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Supporting document description (BT-123)"
+          },
+          "externalLocation": {
+            "type": "string",
+            "minLength": 1,
+            "description": "External document location (BT-124)"
+          },
+          "attachment": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string",
+                "format": "base64",
+                "contentEncoding": "base64",
+                "pattern": "^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$",
+                "description": "Attached document (BT-125), base64 encoded"
+              },
+              "mimeCode": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Attached document mime code (BT-125-1). Code from IANA media types allowed by EN 16931."
+              },
+              "filename": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Attached document filename (BT-125-2)"
+              }
+            },
+            "required": [
+              "content",
+              "mimeCode",
+              "filename"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "reference"
+        ],
+        "additionalProperties": false,
+        "description": "Additional supporting document (BG-24)"
+      }
+    },
+    "lines": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Invoice line identifier (BT-126)"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Invoice line note (BT-127)"
+          },
+          "objectIdentifier": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Invoice line object identifier (BT-128)"
+              },
+              "schemeId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Invoice line object identifier identification scheme identifier (BT-128-1). Code from UNTDID 1153."
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          "quantity": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+            "description": "Invoiced quantity (BT-129). Decimal string, e.g. \"12.5\"."
+          },
+          "unitCode": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Invoiced quantity unit of measure (BT-130). Code from UN/ECE Recommendation 20."
+          },
+          "netAmount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Invoice line net amount (BT-131). Integer cents."
+          },
+          "purchaseOrderLineReference": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Referenced purchase order line reference (BT-132)"
+          },
+          "buyerAccountingReference": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Invoice line Buyer accounting reference (BT-133)"
+          },
+          "period": {
+            "type": "object",
+            "properties": {
+              "startDate": {
+                "type": "string",
+                "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})$",
+                "format": "date",
+                "description": "Invoice line period start date (BT-134). YYYY-MM-DD."
+              },
+              "endDate": {
+                "type": "string",
+                "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})$",
+                "format": "date",
+                "description": "Invoice line period end date (BT-135). YYYY-MM-DD."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Invoice line period (BG-26)"
+          },
+          "allowances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Invoice line allowance amount (BT-136). Integer cents."
+                },
+                "baseAmount": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Invoice line allowance base amount (BT-137). Integer cents."
+                },
+                "percentage": {
+                  "type": "string",
+                  "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+                  "description": "Invoice line allowance percentage (BT-138). Decimal string, e.g. \"12.5\"."
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Invoice line allowance reason (BT-139)"
+                },
+                "reasonCode": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Invoice line allowance reason code (BT-140). Code from UNTDID 5189."
+                }
+              },
+              "required": [
+                "amount"
+              ],
+              "additionalProperties": false,
+              "description": "Invoice line allowance (BG-27)"
+            }
+          },
+          "charges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Invoice line charge amount (BT-141). Integer cents."
+                },
+                "baseAmount": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Invoice line charge base amount (BT-142). Integer cents."
+                },
+                "percentage": {
+                  "type": "string",
+                  "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+                  "description": "Invoice line charge percentage (BT-143). Decimal string, e.g. \"12.5\"."
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Invoice line charge reason (BT-144)"
+                },
+                "reasonCode": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Invoice line charge reason code (BT-145). Code from UNTDID 7161."
+                }
+              },
+              "required": [
+                "amount"
+              ],
+              "additionalProperties": false,
+              "description": "Invoice line charge (BG-28)"
+            }
+          },
+          "price": {
+            "type": "object",
+            "properties": {
+              "netPrice": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+                "description": "Item net price (BT-146). Decimal string, e.g. \"12.5\"."
+              },
+              "discount": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+                "description": "Item price discount (BT-147). Decimal string, e.g. \"12.5\"."
+              },
+              "grossPrice": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+                "description": "Item gross price (BT-148). Decimal string, e.g. \"12.5\"."
+              },
+              "baseQuantity": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+                "description": "Item price base quantity (BT-149). Decimal string, e.g. \"12.5\"."
+              },
+              "baseQuantityUnitCode": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Item price base quantity unit of measure code (BT-150). Code from UN/ECE Recommendation 20."
+              }
+            },
+            "required": [
+              "netPrice"
+            ],
+            "additionalProperties": false,
+            "description": "Price details (BG-29)"
+          },
+          "vat": {
+            "type": "object",
+            "properties": {
+              "categoryCode": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Invoiced item VAT category code (BT-151). Code from UNTDID 5305: S standard rate, Z zero rated, E exempt, AE reverse charge, K intra-community supply, G export outside the EU, O outside the scope of VAT, L Canary Islands, M Ceuta and Melilla."
+              },
+              "rate": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+                "description": "Invoiced item VAT rate (BT-152). Decimal string, e.g. \"12.5\"."
+              }
+            },
+            "required": [
+              "categoryCode"
+            ],
+            "additionalProperties": false,
+            "description": "Line VAT information (BG-30)"
+          },
+          "item": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Item name (BT-153)"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Item description (BT-154)"
+              },
+              "sellerId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Item Seller's identifier (BT-155)"
+              },
+              "buyerId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Item Buyer's identifier (BT-156)"
+              },
+              "standardId": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Item standard identifier (BT-157)"
+                  },
+                  "schemeId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Item standard identifier identification scheme identifier (BT-157-1). Code from ISO/IEC 6523 ICD."
+                  }
+                },
+                "required": [
+                  "id",
+                  "schemeId"
+                ],
+                "additionalProperties": false
+              },
+              "classifications": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Item classification identifier (BT-158)"
+                    },
+                    "schemeId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Item classification identifier identification scheme identifier (BT-158-1). Code from UNTDID 7143."
+                    },
+                    "schemeVersion": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Scheme version identifier (BT-158-2)"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "schemeId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "originCountry": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Item country of origin (BT-159). Code from ISO 3166-1 alpha-2."
+              },
+              "attributes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Item attribute name (BT-160)"
+                    },
+                    "value": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Item attribute value (BT-161)"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "value"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Item attribute (BG-32)"
+                }
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "Item information (BG-31)"
+          },
+          "si": {
+            "type": "object",
+            "properties": {
+              "netAmountWithVat": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Invoice line net amount including VAT (NBT-031). Integer cents."
+              },
+              "vatTaxableAmount": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Invoice line VAT category taxable amount (NBT-032). Integer cents."
+              },
+              "vatAmount": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Invoice line VAT category tax amount (NBT-033). Integer cents."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Invoice line national extension (NBG-03, e-SLOG)"
+          }
+        },
+        "required": [
+          "id",
+          "quantity",
+          "unitCode",
+          "netAmount",
+          "price",
+          "vat",
+          "item"
+        ],
+        "additionalProperties": false,
+        "description": "Invoice line (BG-25)"
+      }
+    },
+    "si": {
+      "type": "object",
+      "properties": {
+        "routing": {
+          "type": "object",
+          "properties": {
+            "buyerIban": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Receiving bank account identifier, IBAN (NBT-010)"
+            },
+            "buyerAccountHolder": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Receiving bank account holder name (NBT-011)"
+            },
+            "buyerBic": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Receiving bank identifier, BIC (NBT-012)"
+            },
+            "buyerTaxNumber": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Buyer tax registration number (NBT-013)"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Business terms for routing purposes, additional buyer identification (NBG-01)"
+        },
+        "fiscalVerification": {
+          "type": "object",
+          "properties": {
+            "issuedAt": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Date and time of issuing the invoice (NBT-020)"
+            },
+            "operatorMark": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Mark of an individual (operator) (NBT-021)"
+            },
+            "eor": {
+              "type": "string",
+              "minLength": 1,
+              "description": "EOR, unique identification invoice mark (NBT-022)"
+            },
+            "zoi": {
+              "type": "string",
+              "minLength": 1,
+              "description": "ZOI, protective mark of the invoice issue (NBT-023)"
+            },
+            "codeMark": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Mark for printing QR code, PDF417 code and code 128 (NBT-024)"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Fiscal verification (NBG-02). Read from received invoices; never generated here."
+        },
+        "paymentAutomation": {
+          "type": "object",
+          "properties": {
+            "paymentMethod": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Payment method (NBT-041)"
+            },
+            "paymentPurpose": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Payment purpose (NBT-042)"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Business terms for paying process automation (NBG-04)"
+        },
+        "article76a": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "taxableAmount": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "VAT category taxable amount for the supply of goods and services according to Article 76a (NBT-051). Integer cents."
+              },
+              "taxAmount": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "VAT category tax amount for the supply of goods and services according to Article 76a (NBT-052). Integer cents."
+              },
+              "rate": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+                "description": "VAT category rate for the supply of goods and services according to Article 76a (NBT-053). Decimal string, e.g. \"12.5\"."
+              }
+            },
+            "required": [
+              "taxableAmount",
+              "taxAmount"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Business terms to comply with Slovenian legislation: VAT under Article 76a (NBG-05)"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Slovenian national extensions from e-SLOG 2.0"
+    }
+  },
+  "required": [
+    "number",
+    "issueDate",
+    "typeCode",
+    "currencyCode",
+    "seller",
+    "buyer",
+    "totals",
+    "vatBreakdown",
+    "lines"
+  ],
+  "additionalProperties": false,
+  "title": "Invoice",
+  "description": "An invoice or credit note in EN 16931 terms, with the Slovenian e-SLOG 2.0 extensions under \"si\". Amounts are integer cents; prices, quantities and rates are decimal strings."
+}

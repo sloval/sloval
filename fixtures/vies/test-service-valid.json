@@ -1,0 +1,19 @@
+{
+  "vatNumber": "SI100",
+  "testService": true,
+  "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-test-service",
+  "request": {
+    "countryCode": "SI",
+    "vatNumber": "100"
+  },
+  "status": 200,
+  "body": {
+    "countryCode": "SI",
+    "vatNumber": "100",
+    "requestDate": "2026-12-05T09:00:00.000Z",
+    "valid": true,
+    "requestIdentifier": "",
+    "name": "Test Holder",
+    "address": "1 Test Street, Test Town"
+  }
+}

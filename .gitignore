@@ -1,0 +1,15 @@
+# Node / build
+node_modules/
+dist/
+coverage/
+.cache/
+*.tsbuildinfo
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# oh-my-claudecode session state (project skills stay committable)
+**/.omc/*
+!/.omc/skills/
