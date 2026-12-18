@@ -1,0 +1,75 @@
+name: Release
+
+# Stages the five packages on npm when a version tag such as v0.1.1 is pushed. They go live only when
+# the maintainer approves the stage with two-factor authentication (`pnpm stage approve`): npm trusts
+# this workflow to stage, not to publish (`npm trust github --allow-stage-publish`). GitHub's OIDC token
+# stands in for an npm token, and npm records the packages' provenance.
+#
+# The checks, linters and tests run in a job that can't get that token. Only the staging job can, and
+# it starts after them and runs no more than the install, the build and the stage.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # The whole history, so the next step can see `main`.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check that the tagged commit is on main
+        run: git merge-base --is-ancestor HEAD origin/main
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      # No dependency or download cache: a release builds from a clean install.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check that the tag names the packages' version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+
+          const folders = ['core', 'en16931-data', 'lookup', 'validate', 'mcp'];
+          const versions = new Set(folders.map((folder) => JSON.parse(readFileSync(`packages/${folder}/package.json`, 'utf8')).version));
+          if (versions.size !== 1) throw new Error(`The packages have different versions: ${[...versions].join(', ')}`);
+          const [version] = versions;
+          if (process.env.TAG !== `v${version}`) throw new Error(`The tag is ${process.env.TAG}, but the packages are at ${version}`);
+          console.log(`Releasing ${version}`);
+          JS
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test
+
+  stage:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # The checkout is the tag, a detached HEAD, which pnpm's branch check would refuse.
+      - name: Stage the packages on npm
+        run: pnpm stage publish -r --provenance --no-git-checks

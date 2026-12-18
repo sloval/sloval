@@ -35,9 +35,10 @@ Core purity is enforced twice:
 
 ## Releases
 
-The five packages are released together, under one version. npm sets up trusted publishing only for a package that exists, so the first version was published by hand. Later ones are to be published by CI, with provenance, through a workflow that still has to be written; until then, `pnpm -r publish` publishes them (docs/COMMANDS.md, »Releasing«).
+The five packages are released together, under one version. A version tag makes the release workflow stage them on npm, with provenance, and they go live when the maintainer approves them with two-factor authentication. npm trusts the workflow, through GitHub's OIDC token, to stage but not to publish, and the packages refuse npm tokens. So no token exists to leak, and neither a stray tag nor a hijacked workflow can put a release live. npm sets up trusted publishing only for a package that exists, so a new package's first version is published by hand (docs/COMMANDS.md, »Releasing«).
 
-- A release bumps the five packages, `packages/mcp/server.json` and `SERVER_VERSION` together, which `test/packages.test.ts` checks.
+- A release bumps the five packages, `packages/mcp/server.json` and `SERVER_VERSION` together, which `test/packages.test.ts` checks. The release workflow checks that the tag names that version.
+- Version tags (`v*`) can't be moved or deleted (a ruleset), so each one points at what was released.
 - `server.json` lists the server in the MCP Registry as `io.github.sloval/sloval`, a name GitHub Actions proves from the `sloval` org and that can never change. The package claims it (`mcpName`), and the MCP Registry workflow publishes it.
 - `@sloval/mcp` has one command, `sloval-mcp`, so `npx -y @sloval/mcp` runs it. The HTTP server is `dist/bin/http.js`, not a command.
 - No published package has `"private": true`: npm refuses a private package, which a dry run doesn't show.
