@@ -28,6 +28,8 @@ The test has six steps: make a UPN QR code and save it as SVG; read, validate an
 - **Claude Desktop** (Windows, 21 October 2026) ran all six, with a copy made by `pnpm --filter @sloval/mcp deploy`. Every answer was right. It showed the UPN QR code in the conversation, and the slip's text read back from a screenshot of it. The PDF it saved was unchanged, and the UBL it showed was byte-identical to the conversion. It also noted that `invoice_validate` doesn't flag the example's invalid IBANs.
 - **Claude Desktop** (Windows, 28 November 2026) read images by their full paths, also written as `\\?\I:\…`: a simulated phone photo, and an image with two codes, from which it picked the UPN QR code. It refused a network path, and a file that isn't an image, without quoting the file.
   - An image pasted into the chat stays in Desktop's own workspace, which the server can't open. Desktop decoded such a code itself and passed on the text.
+- **Claude Desktop** (Windows, Node 24.22.1, 18 December 2026) started the server from npm with the `npx` entry in [packages/mcp/README.md](../packages/mcp/README.md); 0.1.0 was the only release then. Desktop ran `npx.cmd` itself, so the `cmd` form wasn't needed. The first start took about 17 seconds, presumably `npx` fetching the package: a local copy answers in under a second. It listed the ten tools and counted a 30-day deadline from 18 December 2026 correctly.
+  - Asked to list the sloval tools, it first read the name as »global«, and listed them once told that sloval was meant.
 - **Cursor** (Linux, 21 October 2026) called the tools and saved the SVG correctly, then its free plan ran out. No result is recorded for the other steps.
 
 ## Invoices, lookups and rendering
