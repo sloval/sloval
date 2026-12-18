@@ -17,7 +17,7 @@ The maintainer writes the fix and its tests. Code in an issue is read as part of
 
 **Don't post real invoices or payment slips.** They carry the names, tax numbers, bank accounts and amounts of real businesses and people. Replace them with made-up data that still shows the problem. The same goes for screenshots. If you post real data by mistake, tell the maintainer, so the issue can be deleted: editing it leaves the data in its history.
 
-**Security problems:** don't open a public issue. Report them privately through GitHub's private vulnerability reporting (the Security tab's "Report a vulnerability").
+**Security problems:** don't open a public issue. Report them privately, as [SECURITY.md](SECURITY.md) says.
 
 ## Pull requests
 
