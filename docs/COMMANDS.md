@@ -83,6 +83,6 @@ Generated files are checked by file-snapshot tests, and CI fails if they are out
 
 ## Releasing
 
-docs/architecture/README.md (»Releases«) says what a release changes. The packages are published with `pnpm -r publish`, never `npm publish`: only pnpm turns the `workspace:*` ranges into the release's version and applies `publishConfig`. It publishes in dependency order and skips a version that is already on npm, so it can be run again after a failure.
+docs/architecture/README.md (»Releases«) says what a release changes. The packages are published with `pnpm -r publish`, never `npm publish`: only pnpm turns the `workspace:*` ranges into the release's version and applies `publishConfig`. It publishes in dependency order and skips a version that is already on npm, so it can be run again after a failure. npm holds the first version of a new package for a few minutes of review, showing a `0.0.0-stage` placeholder meanwhile, which stays in the package's version list. Until the version is out, nothing that depends on it can be installed.
 
 The MCP Registry workflow (`.github/workflows/mcp-registry.yml`) lists the server once the release is on npm: start it from the Actions tab, on `main`, the only branch it runs from. It waits for the npm release that `packages/mcp/server.json` names, then publishes that file with `mcp-publisher`, pinned to one release and checked against its Sigstore bundle. It logs in with GitHub's OIDC token, which proves the `io.github.sloval` namespace; `mcp-publisher`'s own GitHub login can't prove an organization's.

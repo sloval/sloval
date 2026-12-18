@@ -35,9 +35,9 @@ Core purity is enforced twice:
 
 ## Releases
 
-The five packages are released together, under one version. Version 0.1.0 is published by hand, since npm sets up trusted publishing only for a package that exists. After that, CI is to publish with provenance, through a workflow that still has to be written.
+The five packages are released together, under one version. npm sets up trusted publishing only for a package that exists, so the first version was published by hand. Later ones are to be published by CI, with provenance, through a workflow that still has to be written; until then, `pnpm -r publish` publishes them (docs/COMMANDS.md, »Releasing«).
 
 - A release bumps the five packages, `packages/mcp/server.json` and `SERVER_VERSION` together, which `test/packages.test.ts` checks.
-- `server.json` lists the server in the MCP Registry as `io.github.sloval/sloval`, a name GitHub Actions proves from the `sloval` org and that can never change. The package claims it (`mcpName`).
+- `server.json` lists the server in the MCP Registry as `io.github.sloval/sloval`, a name GitHub Actions proves from the `sloval` org and that can never change. The package claims it (`mcpName`), and the MCP Registry workflow publishes it.
 - `@sloval/mcp` has one command, `sloval-mcp`, so `npx -y @sloval/mcp` runs it. The HTTP server is `dist/bin/http.js`, not a command.
-- The first release also removes `"private": true` from the five `package.json` files, as npm refuses a private package, which a dry run doesn't show. It takes out the notes that sloval isn't on npm yet, in `README.md`, `packages/mcp/README.md`, `CLAUDE.md` and `docs/BRIEF.md`.
+- No published package has `"private": true`: npm refuses a private package, which a dry run doesn't show.

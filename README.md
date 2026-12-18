@@ -6,7 +6,7 @@ From 1 January 2028, structured e-invoices are the only legal way for businesses
 
 ## Status
 
-The first phase, the toolkit and its MCP server, is built and on npm as version 0.1.0. The terms of the official specs it builds on are settled ([docs/SOURCES.md](docs/SOURCES.md)).
+The first phase, the toolkit and its MCP server, is built and on npm, and the server is in the MCP Registry. The terms of the official specs it builds on are settled ([docs/SOURCES.md](docs/SOURCES.md)).
 
 What works today, offline unless noted:
 

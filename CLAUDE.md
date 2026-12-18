@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Agent-first toolkit for Slovenian business documents: e-SLOG 2.0 and Peppol UBL e-invoices, UPN QR payment slips, company lookups. The name stands for SLOVenian Agent Layer.
 
-Phase 1 of the plan in docs/BRIEF.md is built: the packages below and the MCP server. Publishing 0.1.0 to npm and the MCP Registry is what's left of it (docs/architecture/README.md, »Releases«). The hosted service and sending invoices are Phase 2. Create `packages/api` when that work begins, not before.
+Phase 1 of the plan in docs/BRIEF.md is built and published: the packages below are on npm, and the MCP server is in the MCP Registry. Releases follow docs/architecture/README.md, »Releases«. The hosted service and sending invoices are Phase 2. Create `packages/api` when that work begins, not before.
 
 ## Read before you change
 

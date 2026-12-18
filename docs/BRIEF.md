@@ -185,7 +185,7 @@ Useful prior art: [upn-with-qr-generator](https://www.npmjs.com/package/upn-with
 | 2 · Hosted API + sending | Apr–Sep 2027 | Accounts, OAuth, API keys, metered Stripe billing; send and receive through the partner's network with receipts; webhooks for incoming invoices; a Stripe invoice adapter; Anthropic connector directory |
 | 3 · Deadline push | Oct 2027–Mar 2028 | Accounting-firm workspaces (many clients, one connection); match bank payments to invoices by UPN reference |
 
-Phase 1 is built, except for publishing the library and the MCP server.
+Phase 1 is built and published: the packages are on npm, and the MCP server is in the MCP Registry.
 
 **Legal clock:** Dec 2026 rulebook due · 1 Feb 2027 UJP API docs due · 1 Apr 2027 provider testing opens · 1 Oct 2027 provider register live · **1 Jan 2028 mandate starts**.
 
