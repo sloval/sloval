@@ -79,7 +79,7 @@ Generated files are checked by file-snapshot tests, and CI fails if they are out
 
 `pnpm dev:mcp` runs the MCP server over stdio from source, and `pnpm dev:http` over Streamable HTTP on http://127.0.0.1:8082/mcp. The HTTP server reads `SLOVAL_COMPANIES_DB` (such as `.cache/lookup/companies.sqlite`, for `company_lookup`), `SLOVAL_KOSIT_URL` (a KoSIT daemon, for the Peppol rules), `SLOVAL_HTTP_PORT`, and `SLOVAL_VIES=off`. The stdio server reads image files for `upn_qr_parse` unless `SLOVAL_LOCAL_FILES=off`.
 
-`pnpm --filter @sloval/mcp deploy --prod --config.node-linker=hoisted <folder>`, after `pnpm build`, writes a self-contained copy of the server, without symlinks, to run on another machine with `node <folder>/dist/bin/stdio.js`. Claude Desktop's `claude_desktop_config.json` and Cursor's `mcp.json` take it as `{ "mcpServers": { "sloval": { "command": "node", "args": ["<folder>/dist/bin/stdio.js"] } } }`.
+`pnpm --filter @sloval/mcp deploy --prod --config.node-linker=hoisted <folder>`, after `pnpm build`, writes a self-contained copy of the server, without symlinks, to run on another machine with `node <folder>/dist/bin/stdio.js`. Claude Desktop's `claude_desktop_config.json` and Cursor's `mcp.json` take it as `{ "mcpServers": { "sloval": { "command": "node", "args": ["<folder>/dist/bin/stdio.js"] } } }`. The copy has no native code, so one built on Linux also runs on Windows or macOS.
 
 ## Releasing
 

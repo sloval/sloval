@@ -6,7 +6,7 @@ The local server needs no account and works offline: once installed, it makes no
 
 ## Setup
 
-`@sloval/mcp` isn't on npm yet. Until it is, build it from the repository, as [its README](../../README.md#the-mcp-server) says. Once it is published:
+Clients start the server with `npx`, which fetches it from npm the first time.
 
 **Claude Code:**
 

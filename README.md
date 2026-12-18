@@ -1,12 +1,12 @@
 # sloval
 
-**SLOV**enian **A**gent **L**ayer. Tools that let any AI agent create, check and convert Slovenian business documents: e-SLOG 2.0 and Peppol UBL e-invoices, UPN QR payment slips, and company and VAT lookups. Sending invoices, through a registered partner, comes in a later phase. It will ship as an open-source TypeScript library with an MCP server and a REST API.
+**SLOV**enian **A**gent **L**ayer. Tools that let any AI agent create, check and convert Slovenian business documents: e-SLOG 2.0 and Peppol UBL e-invoices, UPN QR payment slips, and company and VAT lookups. Sending invoices, through a registered partner, comes in a later phase. It ships as open-source TypeScript packages and an MCP server, on npm. A REST API will come with the hosted service.
 
 From 1 January 2028, structured e-invoices are the only legal way for businesses in Slovenia to invoice each other within the country ([ZIERDED](https://pisrs.si/pregledPredpisa?id=ZAKO9033), Art. 7).
 
 ## Status
 
-The first phase, the toolkit and its MCP server, is built. Nothing is on npm yet, so it runs from this repository. The terms of the official specs it builds on are settled ([docs/SOURCES.md](docs/SOURCES.md)).
+The first phase, the toolkit and its MCP server, is built and on npm as version 0.1.0. The terms of the official specs it builds on are settled ([docs/SOURCES.md](docs/SOURCES.md)).
 
 What works today, offline unless noted:
 
@@ -16,6 +16,8 @@ What works today, offline unless noted:
 - **Lookups:** Slovenian working days and deadlines. Company lookups from the FURS and AJPES open data, which you import first, and the EU's VIES VAT check, which needs the network.
 
 ## Packages
+
+Each package is on npm under its folder's name, such as `@sloval/core`.
 
 | Folder | What it holds |
 |---|---|
@@ -34,19 +36,13 @@ Its tools:
 - **Calendar:** `working_days`.
 - **HTTP server only:** `company_lookup` and `vat_number_check`.
 
-To use it in Claude Desktop, Cursor or another MCP client, build a self-contained copy and point the client at it. It needs Node.js 22.16 or later.
-
-```bash
-pnpm install
-pnpm build
-pnpm --filter @sloval/mcp deploy --prod --config.node-linker=hoisted ../sloval-mcp
-```
+To use it in Claude Desktop, Cursor or another MCP client, start it with `npx`. It needs Node.js 22.16 or later.
 
 ```json
-{ "mcpServers": { "sloval": { "command": "node", "args": ["/full/path/to/sloval-mcp/dist/bin/stdio.js"] } } }
+{ "mcpServers": { "sloval": { "command": "npx", "args": ["-y", "@sloval/mcp"] } } }
 ```
 
-The copy has no native code, so one built on Linux also runs on Windows or macOS.
+[packages/mcp/README.md](packages/mcp/README.md) has the setup for Claude Code, Codex and Windows. [docs/COMMANDS.md](docs/COMMANDS.md) says how to run it from this repository instead.
 
 On this local server, `upn_qr_parse` can read an image file by its full path, since a model can't write out an image's bytes as an argument. It reads files on the computer's drives, never a network path such as `\\server\share`. Set `SLOVAL_LOCAL_FILES=off` to turn that off.
 
