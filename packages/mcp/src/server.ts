@@ -9,7 +9,7 @@ import { registerPaymentTools } from './tools/payments.ts';
 // (http.ts) and the Peppol rule check (KoSIT).
 
 export const SERVER_NAME = 'sloval';
-export const SERVER_VERSION = '0.0.0';
+export const SERVER_VERSION = '0.1.0';
 
 export const INSTRUCTIONS = [
   'Tools for Slovenian business documents: e-SLOG 2.0 and Peppol UBL e-invoices, UPN QR payment slips, payment references, IBANs and working days.',

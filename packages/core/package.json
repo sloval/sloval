@@ -1,8 +1,7 @@
 {
   "name": "@sloval/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Slovenian e-invoices (e-SLOG 2.0, Peppol UBL), UPN QR payment slips, payment references and invoice PDFs, for programs and AI agents",
-  "private": true,
   "license": "Apache-2.0 AND OFL-1.1",
   "keywords": [
     "e-invoice",

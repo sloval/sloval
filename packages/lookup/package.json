@@ -1,8 +1,7 @@
 {
   "name": "@sloval/lookup",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Slovenian working days and deadlines, company lookups from FURS and AJPES open data, and the EU VIES VAT check",
-  "private": true,
   "license": "Apache-2.0",
   "keywords": [
     "slovenia",

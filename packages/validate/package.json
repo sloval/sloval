@@ -1,8 +1,7 @@
 {
   "name": "@sloval/validate",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Validates e-SLOG 2.0 and Peppol UBL invoices against the XSDs, the EN 16931 rules and Slovenian checks, in English and Slovene",
-  "private": true,
   "license": "Apache-2.0",
   "keywords": [
     "e-invoice",

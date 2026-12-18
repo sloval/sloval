@@ -1,8 +1,7 @@
 {
   "name": "@sloval/mcp",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "MCP server for Slovenian e-invoices (e-SLOG 2.0, Peppol UBL), UPN QR payment slips and working days",
-  "private": true,
   "license": "Apache-2.0",
   "keywords": [
     "mcp",

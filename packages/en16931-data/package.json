@@ -1,8 +1,7 @@
 {
   "name": "@sloval/en16931-data",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The EN 16931 e-invoicing business rules and code lists, as data from CEN's Schematron",
-  "private": true,
   "license": "EUPL-1.2",
   "keywords": [
     "en16931",
