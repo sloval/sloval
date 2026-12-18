@@ -1,0 +1,78 @@
+name: MCP Registry
+
+# Lists the npm release of @sloval/mcp in the MCP Registry, under io.github.sloval/sloval. Started by hand
+# from the Actions tab once the release is on npm. GitHub's OIDC token proves the sloval org's namespace;
+# mcp-publisher's own GitHub login can't prove an organization's.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      # A specific release, checked against its Sigstore bundle below. Move it deliberately.
+      MCP_PUBLISHER_VERSION: v1.8.34
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+      # The registry checks that the npm package claims the server's name (mcpName), so the npm
+      # release has to be visible first.
+      - name: Wait for the npm release in server.json
+        timeout-minutes: 10
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { setTimeout as sleep } from 'node:timers/promises';
+
+          const { packages = [] } = JSON.parse(readFileSync('packages/mcp/server.json', 'utf8'));
+          const npm = 'https://registry.npmjs.org';
+          for (const { registryType, identifier, version } of packages) {
+            if (registryType !== 'npm') continue;
+            const url = `${npm}/${encodeURIComponent(identifier)}/${encodeURIComponent(version)}`;
+            console.log('Checking', url);
+            for (;;) {
+              const res = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(10_000) });
+              if (res.status === 404) {
+                await res.body?.cancel();
+                await sleep(15_000);
+                continue;
+              }
+              if (!res.ok) throw new Error(`npm answered HTTP ${res.status}`);
+              const meta = await res.json();
+              if (meta.name !== identifier || meta.version !== version) throw new Error('npm has a different release');
+              break;
+            }
+          }
+          JS
+      - name: Log in to the MCP Registry
+        run: ./mcp-publisher login github-oidc
+      # --skip-existing lets a rerun succeed when an earlier run published but lost the answer.
+      - name: Publish server.json
+        run: ./mcp-publisher publish --skip-existing packages/mcp/server.json

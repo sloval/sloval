@@ -80,3 +80,9 @@ Generated files are checked by file-snapshot tests, and CI fails if they are out
 `pnpm dev:mcp` runs the MCP server over stdio from source, and `pnpm dev:http` over Streamable HTTP on http://127.0.0.1:8082/mcp. The HTTP server reads `SLOVAL_COMPANIES_DB` (such as `.cache/lookup/companies.sqlite`, for `company_lookup`), `SLOVAL_KOSIT_URL` (a KoSIT daemon, for the Peppol rules), `SLOVAL_HTTP_PORT`, and `SLOVAL_VIES=off`. The stdio server reads image files for `upn_qr_parse` unless `SLOVAL_LOCAL_FILES=off`.
 
 `pnpm --filter @sloval/mcp deploy --prod --config.node-linker=hoisted <folder>`, after `pnpm build`, writes a self-contained copy of the server, without symlinks, to run on another machine with `node <folder>/dist/bin/stdio.js`. Claude Desktop's `claude_desktop_config.json` and Cursor's `mcp.json` take it as `{ "mcpServers": { "sloval": { "command": "node", "args": ["<folder>/dist/bin/stdio.js"] } } }`.
+
+## Releasing
+
+docs/architecture/README.md (»Releases«) says what a release changes. The packages are published with `pnpm -r publish`, never `npm publish`: only pnpm turns the `workspace:*` ranges into the release's version and applies `publishConfig`. It publishes in dependency order and skips a version that is already on npm, so it can be run again after a failure.
+
+The MCP Registry workflow (`.github/workflows/mcp-registry.yml`) lists the server once the release is on npm: start it from the Actions tab, on `main`, the only branch it runs from. It waits for the npm release that `packages/mcp/server.json` names, then publishes that file with `mcp-publisher`, pinned to one release and checked against its Sigstore bundle. It logs in with GitHub's OIDC token, which proves the `io.github.sloval` namespace; `mcp-publisher`'s own GitHub login can't prove an organization's.
