@@ -24,7 +24,7 @@ RUN mkdir /kosit/configuration \
  && unzip -q /tmp/configuration.zip -d /kosit/configuration \
  && chmod -R a+rX,go-w /kosit
 
-FROM eclipse-temurin:21.0.13.1_2-jre-noble@sha256:4a673699672c04b06a19246c9e8e9ddfc2ef1bfc92a9a0848700703029a4f28b
+FROM eclipse-temurin:21.0.13.1_2-jre-noble@sha256:24993b031606539deb2743c4623a63285995177fcabbf8f99378a241dddab5f7
 COPY --from=files /kosit /opt/kosit
 USER 65534:65534
 EXPOSE 8080
